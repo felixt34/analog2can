@@ -1,0 +1,65 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "nucleo_f446-rush",
+      "inherits": "base",
+      "cacheVariables": {
+        "TARGET_BOARD": "nucleo_f446",
+        "CAR": "rush"
+      }
+    },
+    {
+      "name": "nucleo_f446-fsae",
+      "inherits": "base",
+      "cacheVariables": {
+        "TARGET_BOARD": "nucleo_f446",
+        "CAR": "fsae"
+      }
+    },
+    {
+      "name": "board_u535-rush",
+      "inherits": "base",
+      "cacheVariables": {
+        "TARGET_BOARD": "board_u535",
+        "CAR": "rush"
+      }
+    },
+    {
+      "name": "board_u535-fsae",
+      "inherits": "base",
+      "cacheVariables": {
+        "TARGET_BOARD": "board_u535",
+        "CAR": "fsae"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "nucleo_f446-rush",
+      "configurePreset": "nucleo_f446-rush"
+    },
+    {
+      "name": "nucleo_f446-fsae",
+      "configurePreset": "nucleo_f446-fsae"
+    },
+    {
+      "name": "board_u535-rush",
+      "configurePreset": "board_u535-rush"
+    },
+    {
+      "name": "board_u535-fsae",
+      "configurePreset": "board_u535-fsae"
+    }
+  ]
+}

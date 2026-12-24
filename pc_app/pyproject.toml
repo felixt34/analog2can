@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2c-cal"
+version = "0.1.0"
+description = "Calibration app for the analog-to-CAN board"
+requires-python = ">=3.10"
+dependencies = ["python-can[serial,gs-usb,pcan]>=4.4"]
+
+[project.optional-dependencies]
+dev = ["pytest", "cantools"]
+
+[project.scripts]
+a2c-cal = "a2c_cal.gui:main"
+
+[tool.setuptools]
+packages = ["a2c_cal"]

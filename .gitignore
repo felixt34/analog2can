@@ -1,2 +1,9 @@
 *history
 analog2can-backups*
+firmware/build/
+firmware/CMakeUserPresets.json
+__pycache__/
+*.egg-info/
+pc_app/build/
+pc_app/dist/
+*.spec

@@ -1,0 +1,101 @@
+# Analog to CAN firmware
+
+Reads the 8 analog and 4 frequency inputs, applies the calibrations stored on the
+board and sends everything on CAN. Two targets share all the code in `app/`:
+
+| Target | Chip | Status |
+|---|---|---|
+| `nucleo_f446` | NUCLEO-F446RE, for debugging | Compiles. Start-up, calibration, saving and restart checked on an emulated chip with a simulated ADC. Not yet run on a real Nucleo. |
+| `board_u535` | STM32U535CBT6, the real board | Compiles. Never run: test every item in "First test" on it. |
+
+## Build on Windows
+
+1. Install [STM32CubeCLT](https://www.st.com/en/development-tools/stm32cubeclt.html)
+   (compiler, CMake, Ninja and the programmer in one installer) and
+   [Git](https://git-scm.com/download/win). Open a new terminal afterwards.
+2. In this folder:
+
+   ```
+   cmake --preset nucleo_f446-rush
+   cmake --build --preset nucleo_f446-rush
+   ```
+
+   The first command downloads ST's drivers from GitHub, so it needs internet once.
+   Presets: `nucleo_f446-rush`, `nucleo_f446-fsae`, `board_u535-rush`, `board_u535-fsae`.
+3. Flash through the ST-LINK:
+
+   ```
+   STM32_Programmer_CLI -c port=SWD -w build/nucleo_f446-rush/analog2can-nucleo_f446-rush.elf -v -rst
+   ```
+
+   Flashing does not erase a saved calibration, unless you ask for a full chip erase.
+
+VS Code with ST's STM32 extension opens this folder as it is, for debugging.
+STM32CubeMX is not used. The clocks and pins are at the top of each `bsp.c`.
+
+## Nucleo wiring
+
+**The Nucleo has none of the board's protection. Never put more than 3.3 V on an
+analog pin.** The firmware expects the board's divider on every analog input: 33 kΩ
+from the sensor, 49.9 kΩ to ground, the pin in the middle (gain 49.9 / 82.9 = 0.602).
+Without a divider the reading is 82.9 / 49.9 = 1.661 times too high: 3.3 V reads 5482 mV.
+
+| Signal | Pin | Header |
+|---|---|---|
+| Analog 1 | PA0 | A0 |
+| Analog 2 | PA1 | A1 |
+| Analog 3 | PC0 | A5 |
+| Analog 4 | PC1 | A4 |
+| Analog 5 | PC2 | CN7 pin 35 |
+| Analog 6 | PC3 | CN7 pin 37 |
+| Analog 7 | PA6 | D12 |
+| Analog 8 | PA7 | D11 |
+| Frequency 1 to 4 | PB6, PB7, PB8, PB9 | D10, CN7 pin 21, D15, D14 |
+| CAN RX, CAN TX | PA11, PA12 | CN10 pin 14, CN10 pin 12 |
+| Fault LED (optional, 330 Ω to ground) | PC10 | CN7 pin 1 |
+
+CAN needs a transceiver with 3.3 V logic (TCAN3413, SN65HVD230) and a 120 Ω
+resistor at each end of the bus. The PC app needs neither: it uses the USB cable.
+
+## First test
+
+1. Flash. The green LED blinks once a second. Both LEDs flashing fast means that the
+   8 MHz clock from the ST-LINK is missing (some old boards marked MB1136 C-01).
+2. Start the PC app (`../pc_app`), choose the USB cable and connect.
+3. Potentiometer between 3.3 V and ground, wiper on A0: "Input mV" goes from 0 to about
+   5482 and does not jump. Unconnected inputs float and show anything.
+4. Compare with a multimeter at three positions: pin volts × 1661 = displayed mV, within
+   about 1 % (the Nucleo's 3.3 V supply is the reference, so its tolerance shows here).
+5. 3.3 V square wave of 100 Hz and 1 kHz on D10: Frequency 1 agrees within 0.2 Hz plus the generator's own error.
+6. Calibrate one channel, save, unplug, plug back in: the calibration is still there.
+   Saving stops the Nucleo for 1 to 2 s (one large flash sector). The real board has
+   small pages and only skips a few messages.
+7. With a transceiver and a CAN adapter: the messages below arrive at their rates, also
+   after shorting CAN H to CAN L for a few seconds.
+
+## CAN messages
+
+11-bit IDs, 8 bytes, little-endian. Base ID 0x6A0 and 1 Mbit/s by default, set per car
+in `config/`. Export the DBC file from the PC app, so that names and scales match the
+calibration.
+
+| ID | Rate | Content |
+|---|---|---|
+| base + 0 | 500 Hz | Analog 1 to 4, calibrated, int16 |
+| base + 1 | 100 Hz | Analog 5 to 8, calibrated, int16 |
+| base + 2 | 100 Hz | Frequency 1 to 4, uint16, 0.2 Hz per count |
+| base + 3 | 10 Hz | Sensor 5 V A and B (uint16, mV), faults (16 bits, see `app/messages.h`), battery (0.1 V), counter |
+| base + 4, + 5 | 10 Hz | Analog 1 to 8 before calibration, uint16, 0.1 mV per count |
+| base + E, + F | on request | PC app commands and replies |
+
+An analog value of -32768 means that no valid calibration exists.
+
+A frame is at most 135 bits, so the default 500 + 100 + 100 + 30 = 730 frames/s is
+98.6 kbit/s: 9.9 % of a 1 Mbit/s bus. At 250 kbit/s set `fast_divider = 2`: analog 1 to 4
+at 250 Hz, 480 frames/s, 64.8 kbit/s, 25.9 %.
+
+## Changing things
+
+- Bit rate, base ID, rates, supply limits: `config/config_<car>.c`.
+- Hardware: `bsp/bsp.h` is the list of what a target must provide.
+- After any change to `app/`, run the tests in `../pc_app`. They run this same code on a PC.
