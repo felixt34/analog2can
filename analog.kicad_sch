@@ -849,9 +849,9 @@
 		)
 		(uuid "31eadfaf-48ff-4e03-9ca8-67532db1ba47")
 	)
-	(text "Input cutoff: 1 / (2 pi x 19.9k x 150n) = 53 Hz\nMinimal sampling rate is 100 Hz"
+	(text "Cutoff = 1 / (2 pi x 19.86k x C)\nAnalog 0 to 3 (shock pots): 33n = 243 Hz, sample at 500 Hz or more\nAnalog 4 to 7: 150n = 53 Hz, sample at 110 Hz or more"
 		(exclude_from_sim no)
-		(at 44.45 133.35 0)
+		(at 13.97 146.05 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3260,7 +3260,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 43.18 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3496,7 +3496,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 43.18 95.2499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4887,7 +4887,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 43.18 125.7299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7885,7 +7885,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 43.18 34.2899 0)
 			(show_name no)
 			(do_not_autoplace no)
