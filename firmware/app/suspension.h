@@ -16,8 +16,9 @@
 
 #include "app_config.h"
 
-#define HEAVE_PER_MM 100.0f  /* 0.01 mm per count, up to 327 mm */
-#define ROLL_PER_DEG 1000.0f /* 0.001 deg per count, up to 32.7 deg */
+/* Fine steps, because the logger differentiates these into damper speeds. */
+#define HEAVE_PER_MM 200.0f  /* 0.005 mm per count, up to 163 mm */
+#define ROLL_PER_DEG 2000.0f /* 0.0005 deg per count, up to 16.3 deg */
 
 /* values and valid: calibrated analog 1 to 4. out: heave and roll counts. Both are
  * VALUE_INVALID if a pot is not valid; roll alone if the track is not set. */

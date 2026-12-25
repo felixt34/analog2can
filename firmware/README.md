@@ -86,7 +86,7 @@ calibration.
 | base + 2 | 100 Hz | Frequency 1 to 4, uint16, 0.2 Hz per count |
 | base + 3 | 10 Hz | Sensor 5 V A and B (uint16, mV), faults (16 bits, see `app/messages.h`), battery (0.1 V), counter |
 | base + 4, + 5 | 10 Hz | Analog 1 to 8 before calibration, uint16, 0.1 mV per count |
-| base + 6 (RUSH only) | 500 Hz | Front heave, front roll, rear heave, rear roll, int16, 0.01 mm and 0.001° per count |
+| base + 6 (RUSH only) | 500 Hz | Front heave, front roll, rear heave, rear roll, int16, 0.005 mm and 0.0005° per count |
 | base + E, + F | on request | PC app commands and replies |
 
 An analog value of -32768 means that no valid calibration exists. Heave and roll of an
@@ -116,7 +116,7 @@ Back to the wheels in the AiM, with roll in degrees (T = track in mm):
     zL = heave - T / 2 x tan(roll)     or, for small angles,  heave - roll x T x 0.0087266
     zR = heave + T / 2 x tan(roll)                            heave + roll x T x 0.0087266
 
-At a 1400 mm track, the small-angle form is 0.03 mm off at 3° and one roll count is 0.012 mm at
+At a 1400 mm track, the small-angle form is 0.03 mm off at 3° and one roll count is 0.006 mm at
 the wheel. All of this is the chassis relative to the wheels: tyre deflection is not included.
 
 ## Changing things

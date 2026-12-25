@@ -48,10 +48,10 @@ def export(img: Image, base_id: int = 0x6A0, suspension: bool = False) -> str:
     ]
     if suspension:
         messages.append(("A2C_Suspension", 6, [
-            _signal("Front_Heave", 0, 16, True, 0.01, "mm"),
-            _signal("Front_Roll", 16, 16, True, 0.001, "deg"),
-            _signal("Rear_Heave", 32, 16, True, 0.01, "mm"),
-            _signal("Rear_Roll", 48, 16, True, 0.001, "deg"),
+            _signal("Front_Heave", 0, 16, True, 0.005, "mm"),
+            _signal("Front_Roll", 16, 16, True, 0.0005, "deg"),
+            _signal("Rear_Heave", 32, 16, True, 0.005, "mm"),
+            _signal("Rear_Roll", 48, 16, True, 0.0005, "deg"),
         ]))
     out = ['VERSION ""', "", "NS_ :", "", "BS_:", "", "BU_: A2C", ""]
     for name, offset, signals in messages:

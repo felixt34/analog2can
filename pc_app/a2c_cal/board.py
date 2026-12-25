@@ -103,7 +103,7 @@ class Board:
                 self._mv_log = self._mv_log[-99:] + [(self.last_rx, mv, self.supply_correction())]
         elif offset == 6:
             self.suspension = [None if n == INVALID else n * k for n, k in
-                               zip(struct.unpack("<4h", d), (0.01, 0.001) * 2)]
+                               zip(struct.unpack("<4h", d), (0.005, 0.0005) * 2)]
         elif offset == 0xF:
             self._replies.put(d)
 
