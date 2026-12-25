@@ -861,7 +861,7 @@
 		)
 		(uuid "5f22b453-6575-49ca-b80c-ebed948127fe")
 	)
-	(text "Plug B: analog inputs 8 to 15 (100 Hz). R76 to R83 are optional pull-ups for NTC sensors (not fitted)"
+	(text "Plug B: analog 9 to 16 (nets analog_in8 to 15). R76 to R83 are optional pull-ups for NTC sensors (not fitted)"
 		(exclude_from_sim no)
 		(at 13.97 274.32 0)
 		(effects
@@ -872,7 +872,7 @@
 		)
 		(uuid "605a95eb-9e73-44ee-b7ca-cbd0caeaf43c")
 	)
-	(text "Cutoff = 1 / (2 pi x 19.86k x C)\nAnalog 0 to 3 (shock pots): 33n = 243 Hz, sample at 500 Hz or more\nAnalog 4 to 15: 150n = 53 Hz, sample at 110 Hz or more"
+	(text "Cutoff = 1 / (2 pi x 19.86k x C)\nAnalog 1 to 12 (nets analog_in0 to 11), fast: 33n = 243 Hz, sample at 500 Hz or more\nAnalog 13 to 16 (nets analog_in12 to 15), 100 Hz: 150n = 53 Hz, sample at 110 Hz or more"
 		(exclude_from_sim no)
 		(at 13.97 146.05 0)
 		(effects
@@ -7313,7 +7313,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 95.25 64.7699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7724,7 +7724,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 119.38 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8610,7 +8610,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 95.25 125.7299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9523,7 +9523,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 95.25 95.2499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10565,7 +10565,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 251.46 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12207,7 +12207,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 53.34 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14138,7 +14138,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 95.25 34.2899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14624,7 +14624,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 185.42 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -690,7 +690,7 @@
 				)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6316,7 +6316,7 @@
 				)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11075,7 +11075,7 @@
 				)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12257,7 +12257,7 @@
 				)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20311,7 +20311,7 @@
 				)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27939,7 +27939,7 @@
 				)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33402,7 +33402,7 @@
 				)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34813,7 +34813,7 @@
 				)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "33n"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(hide yes)
