@@ -86,13 +86,38 @@ calibration.
 | base + 2 | 100 Hz | Frequency 1 to 4, uint16, 0.2 Hz per count |
 | base + 3 | 10 Hz | Sensor 5 V A and B (uint16, mV), faults (16 bits, see `app/messages.h`), battery (0.1 V), counter |
 | base + 4, + 5 | 10 Hz | Analog 1 to 8 before calibration, uint16, 0.1 mV per count |
+| base + 6 (RUSH only) | 500 Hz | Front heave, front roll, rear heave, rear roll, int16, 0.01 mm and 0.001° per count |
 | base + E, + F | on request | PC app commands and replies |
 
-An analog value of -32768 means that no valid calibration exists.
+An analog value of -32768 means that no valid calibration exists. Heave and roll of an
+axle are -32768 when one of its pots is faulty or not calibrated.
 
 A frame is at most 135 bits, so the default 500 + 100 + 100 + 30 = 730 frames/s is
 98.6 kbit/s: 9.9 % of a 1 Mbit/s bus. At 250 kbit/s set `fast_divider = 2`: analog 1 to 4
-at 250 Hz, 480 frames/s, 64.8 kbit/s, 25.9 %.
+at 250 Hz, 480 frames/s, 64.8 kbit/s, 25.9 %. RUSH's heave and roll message adds as many
+frames as analog 1 to 4: 1230 frames/s, 166 kbit/s, 16.6 % at 1 Mbit/s, but 39.4 % at 250 kbit/s
+with `fast_divider = 2`, which is a lot next to an ECU.
+
+## Heave and roll on RUSH
+
+One rotary pot per rocker, on analog 1 to 4. In `config/config_rush.c`, set which input is
+left and right on each axle and **both track widths** (roll is sent as -32768 until then).
+
+Calibrate each pot directly in millimetres of wheel travel, positive in bump: move the wheel to
+known heights, record up to 16 points and choose Table. The table then contains the rocker
+and pushrod geometry, so no motion ratio is needed. If a pot is calibrated in another unit
+with a constant ratio, put that ratio in `mm_per_unit`.
+
+    heave = (zL + zR) / 2
+    roll  = atan((zR - zL) / track)          positive = right side lower
+
+Back to the wheels in the AiM, with roll in degrees (T = track in mm):
+
+    zL = heave - T / 2 x tan(roll)     or, for small angles,  heave - roll x T x 0.0087266
+    zR = heave + T / 2 x tan(roll)                            heave + roll x T x 0.0087266
+
+At a 1400 mm track, the small-angle form is 0.03 mm off at 3° and one roll count is 0.012 mm at
+the wheel. All of this is the chassis relative to the wheels: tyre deflection is not included.
 
 ## Changing things
 

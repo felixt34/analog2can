@@ -17,7 +17,7 @@ def _signal(name, start, bits, signed, scale, unit):
             f'[{lo * scale:.7g}|{hi * scale:.7g}] "{unit}" Vector__XXX')
 
 
-def export(img: Image, base_id: int = 0x6A0) -> str:
+def export(img: Image, base_id: int = 0x6A0, suspension: bool = False) -> str:
     names = []
     for i, c in enumerate(img.channels):
         name = _name(c.name, f"Analog_{i + 1}")
@@ -46,6 +46,13 @@ def export(img: Image, base_id: int = 0x6A0) -> str:
         ("A2C_Raw_1_4", 4, raw(0)),
         ("A2C_Raw_5_8", 5, raw(4)),
     ]
+    if suspension:
+        messages.append(("A2C_Suspension", 6, [
+            _signal("Front_Heave", 0, 16, True, 0.01, "mm"),
+            _signal("Front_Roll", 16, 16, True, 0.001, "deg"),
+            _signal("Rear_Heave", 32, 16, True, 0.01, "mm"),
+            _signal("Rear_Roll", 48, 16, True, 0.001, "deg"),
+        ]))
     out = ['VERSION ""', "", "NS_ :", "", "BS_:", "", "BU_: A2C", ""]
     for name, offset, signals in messages:
         out += [f"BO_ {base_id + offset} {name}: 8 A2C", *signals, ""]

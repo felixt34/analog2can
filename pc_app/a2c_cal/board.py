@@ -14,6 +14,7 @@ from . import image
 HELLO, UNLOCK, READ, WRITE, APPLY, SAVE, RELOAD = range(1, 8)
 KEY = b"A2CU"
 PROTOCOL = 1
+INVALID = -32768
 ERRORS = {
     1: "the board is locked",
     2: "bad address",
@@ -50,6 +51,7 @@ class Board:
         self.counts = [None] * 8
         self.hz = [None] * 4
         self.status = None
+        self.suspension = None  # front heave mm, front roll deg, rear heave, rear roll
         self.last_rx = 0.0
         self.error = None
         self._mv_log = []  # (time, [8 mV], supply correction) for averaging
@@ -99,6 +101,9 @@ class Board:
             self.raw_mv = mv
             with self._lock:
                 self._mv_log = self._mv_log[-99:] + [(self.last_rx, mv, self.supply_correction())]
+        elif offset == 6:
+            self.suspension = [None if n == INVALID else n * k for n, k in
+                               zip(struct.unpack("<4h", d), (0.01, 0.001) * 2)]
         elif offset == 0xF:
             self._replies.put(d)
 

@@ -40,7 +40,7 @@ def test_message_rates(sim):
     sim.frames()
     sim.run(2)
     n = collections.Counter(i - 0x6A0 for _, i, _ in sim.frames())
-    assert n == {0: 1000, 1: 200, 2: 200, 3: 20, 4: 20, 5: 20}
+    assert n == {0: 1000, 1: 200, 2: 200, 3: 20, 4: 20, 5: 20, 6: 1000}
 
 
 def test_uncalibrated_board_sends_millivolts(sim):

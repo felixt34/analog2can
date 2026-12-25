@@ -6,8 +6,8 @@
 #include <stdint.h>
 
 typedef enum {
-    TX_ANALOG_1_4, TX_ANALOG_5_8, TX_FREQ, TX_STATUS, TX_RAW_1_4, TX_RAW_5_8,
-    TX_REPLY, TX_SLOTS
+    TX_ANALOG_1_4, TX_SUSPENSION, TX_ANALOG_5_8, TX_FREQ, TX_STATUS, TX_RAW_1_4,
+    TX_RAW_5_8, TX_REPLY, TX_SLOTS
 } tx_slot_t;
 
 /* One slot per message. A message that could not leave in time is replaced by

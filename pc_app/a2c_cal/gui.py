@@ -31,6 +31,10 @@ def number(text: str, what: str) -> float:
         raise ValueError(f"{what}: “{text}” is not a number") from None
 
 
+def show(value, digits, unit):
+    return "not valid" if value is None else f"{value:.{digits}f} {unit}"
+
+
 class App:
     def __init__(self, root: tk.Tk):
         self.root = root
@@ -95,11 +99,12 @@ class App:
         self.tree.grid(row=0, column=0, sticky="nsew")
         self.tree.bind("<<TreeviewSelect>>", self.on_select)
         self.frequency_text, self.supply_text = tk.StringVar(), tk.StringVar()
-        self.fault_text = tk.StringVar()
+        self.fault_text, self.suspension_text = tk.StringVar(), tk.StringVar()
         ttk.Label(f, textvariable=self.frequency_text).grid(row=1, column=0, sticky="w", pady=(8, 0))
         ttk.Label(f, textvariable=self.supply_text).grid(row=2, column=0, sticky="w")
         ttk.Label(f, textvariable=self.fault_text, foreground="#b00020", wraplength=360).grid(
-            row=3, column=0, sticky="w")
+            row=4, column=0, sticky="w")
+        ttk.Label(f, textvariable=self.suspension_text).grid(row=3, column=0, sticky="w")
 
     def _build_editor(self):
         f = self.editor = ttk.LabelFrame(self.root, padding=8)
@@ -539,8 +544,10 @@ class App:
             parent=self.root, defaultextension=".dbc", filetypes=[("CAN database", "*.dbc")],
             initialfile=f"analog2can-{self.image.car or 'board'}.dbc")
         if path:
+            # Only RUSH's firmware sends heave and roll. Ask the board, if there is one.
+            suspension = bool(self.board.suspension) if self.board else self.image.car == "RUSH"
             with open(path, "w", encoding="cp1252", errors="replace") as f:
-                f.write(dbc.export(self.image, int(self.base.get(), 16)))
+                f.write(dbc.export(self.image, int(self.base.get(), 16), suspension))
             self.message.set(f"Exported {path}")
 
     # ---- five times a second ----
@@ -574,6 +581,9 @@ class App:
             self.tree.item(str(i), values=(
                 i + 1, c.name, "" if mv is None else f"{mv:.1f}", value, c.unit),
                 tags=("fault",) if f"Analog {i + 1}" in faults else ())
+        self.suspension_text.set("" if not b or not b.suspension else "\n".join(
+            f"{axle}: heave {show(heave, 2, 'mm')}   roll {show(roll, 3, 'deg')}"
+            for axle, heave, roll in (("Front", *b.suspension[:2]), ("Rear", *b.suspension[2:]))))
         if not b or not b.status:
             self.frequency_text.set("")
             self.supply_text.set("")

@@ -11,7 +11,7 @@
 uint16_t can_tx_id(tx_slot_t slot)
 {
     static const uint8_t offset[TX_SLOTS] = {
-        MSG_ANALOG_1_4, MSG_ANALOG_5_8, MSG_FREQ, MSG_STATUS,
+        MSG_ANALOG_1_4, MSG_SUSPENSION, MSG_ANALOG_5_8, MSG_FREQ, MSG_STATUS,
         MSG_RAW_1_4, MSG_RAW_5_8, MSG_REPLY,
     };
     return (uint16_t)(app_config.base_id + offset[slot]);

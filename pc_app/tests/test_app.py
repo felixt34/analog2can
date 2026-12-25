@@ -2,6 +2,7 @@
 
 import os
 import pty
+import struct
 import threading
 import time
 import tty
@@ -77,11 +78,13 @@ def test_ntc_table_matches_hand_calculation():
 
 
 def test_dbc_is_valid_and_decodes():
-    db = cantools.database.load_string(dbc.export(example()), "dbc")
+    db = cantools.database.load_string(dbc.export(example(), suspension=True), "dbc")
     assert db.get_message_by_name("A2C_Analog_1_4").decode(
         (2500).to_bytes(2, "little") + bytes(6))["Shock_FL"] == pytest.approx(25.0)
     assert db.get_message_by_name("A2C_Analog_5_8").get_signal_by_name("Oil_temp").unit == "°C"
-    assert [m.frame_id for m in db.messages] == [0x6A0 + i for i in range(6)]
+    assert [m.frame_id for m in db.messages] == [0x6A0 + i for i in range(7)]
+    decoded = db.get_message_by_name("A2C_Suspension").decode(struct.pack("<4h", 1250, -1500, 0, 0))
+    assert (decoded["Front_Heave"], decoded["Front_Roll"]) == pytest.approx((12.5, -1.5))
 
 
 @pytest.mark.parametrize("lose_every", [0, 101])

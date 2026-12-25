@@ -13,6 +13,7 @@
 #include "freq.h"
 #include "messages.h"
 #include "slcan.h"
+#include "suspension.h"
 
 #define BLOCKS_10MS   5u  /* analog 5-8 and frequency: 100 Hz */
 #define BLOCKS_100MS  50u /* status and raw millivolts: 10 Hz */
@@ -55,7 +56,7 @@ static void send(tx_slot_t slot, const uint8_t data[8])
     if (!serial.open)
         return;
     if (slot <= TX_FREQ) { /* thin out: 115200 baud is slower than the CAN bus */
-        unsigned divider = slot == TX_ANALOG_1_4 ? SERIAL_DIVIDER / app_config.fast_divider : 2u;
+        unsigned divider = slot <= TX_SUSPENSION ? SERIAL_DIVIDER / app_config.fast_divider : 2u;
         if (++serial_skip[slot] < divider)
             return;
         serial_skip[slot] = 0;
@@ -65,13 +66,14 @@ static void send(tx_slot_t slot, const uint8_t data[8])
     bsp_uart_write((const uint8_t *)text, sizeof text);
 }
 
-static int16_t measure(unsigned ch, float mv)
+/* *usable: value is a trustworthy number in the calibrated unit. */
+static int16_t measure(unsigned ch, float mv, float *value, bool *usable)
 {
     const cal_channel_t *c = &cal.ch[ch];
     bool good = true;
-    float value;
     int16_t counts;
 
+    *usable = false;
     if (!calibrated)
         return VALUE_INVALID;
 
@@ -81,8 +83,9 @@ static int16_t measure(unsigned ch, float mv)
     if ((c->flags & CAL_FLAG_RATIOMETRIC) && bsp_has_monitors &&
         !(supply_faults & FAULT_SENSOR_5V_A))
         mv *= 5000.0f / monitor_mv[1];
-    good &= cal_apply(c, mv, &value);
-    good &= cal_to_counts(c, value, &counts);
+    good &= cal_apply(c, mv, value);
+    *usable = good && c->type != CAL_NONE;
+    good &= cal_to_counts(c, *value, &counts);
 
     if (good)
         channel_faults &= (uint16_t)~FAULT_CHANNEL(ch);
@@ -94,11 +97,20 @@ static int16_t measure(unsigned ch, float mv)
 static void send_analog(tx_slot_t slot, unsigned first, const uint32_t *sums, uint32_t scans)
 {
     int16_t v[4];
+    float value[4] = {0};
+    bool usable[4];
     uint8_t data[8];
     for (unsigned i = 0; i < 4; i++)
-        v[i] = measure(first + i, to_mv(sums[first + i], scans, first + i));
+        v[i] = measure(first + i, to_mv(sums[first + i], scans, first + i), &value[i], &usable[i]);
     pack_i16x4(data, v);
     send(slot, data);
+
+    if (slot == TX_ANALOG_1_4 && app_config.send_suspension) {
+        suspension_axle(&app_config.front, value, usable, &v[0]);
+        suspension_axle(&app_config.rear, value, usable, &v[2]);
+        pack_i16x4(data, v);
+        send(TX_SUSPENSION, data);
+    }
 }
 
 static void send_raw(tx_slot_t slot, unsigned first, uint32_t scans)

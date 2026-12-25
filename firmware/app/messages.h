@@ -13,6 +13,7 @@ enum {
     MSG_STATUS     = 0x3, /* see can_tx.c */
     MSG_RAW_1_4    = 0x4, /* 4 x uint16, 0.1 mV per count */
     MSG_RAW_5_8    = 0x5,
+    MSG_SUSPENSION = 0x6, /* 4 x int16: front heave, front roll, rear heave, rear roll */
     MSG_CMD        = 0xE, /* PC to board */
     MSG_REPLY      = 0xF  /* board to PC */
 };
