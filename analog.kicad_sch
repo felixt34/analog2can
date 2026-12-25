@@ -4243,7 +4243,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 147.32 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -4330,7 +4330,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 104.14 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -4415,7 +4415,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 82.296 114.554 90)
 			(hide yes)
 			(show_name no)
@@ -4573,7 +4573,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 104.14 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -4597,7 +4597,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 104.14 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -4657,7 +4657,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 236.22 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -4681,7 +4681,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 236.22 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -4818,7 +4818,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 104.14 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -4842,7 +4842,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 104.14 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -5134,7 +5134,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 40.3352 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5215,7 +5215,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 38.1 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -5239,7 +5239,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 38.1 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -5300,7 +5300,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 40.3352 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -5381,7 +5381,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 38.1 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -5619,7 +5619,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 246.38 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -5706,7 +5706,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 170.18 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -5791,7 +5791,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 30.226 114.554 90)
 			(hide yes)
 			(show_name no)
@@ -6027,7 +6027,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 82.296 23.114 90)
 			(hide yes)
 			(show_name no)
@@ -6108,7 +6108,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 170.18 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -6132,7 +6132,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 170.18 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -6192,7 +6192,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 38.1 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -6354,7 +6354,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 82.296 124.714 90)
 			(hide yes)
 			(show_name no)
@@ -6512,7 +6512,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 213.36 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -6536,7 +6536,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 213.36 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -6751,7 +6751,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 30.226 94.234 90)
 			(hide yes)
 			(show_name no)
@@ -6832,7 +6832,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 246.38 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -6856,7 +6856,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 246.38 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -6916,7 +6916,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 203.2 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7081,7 +7081,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 82.296 94.234 90)
 			(hide yes)
 			(show_name no)
@@ -7162,7 +7162,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 236.22 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -7324,7 +7324,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 92.4052 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -7482,7 +7482,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 236.22 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -7567,7 +7567,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 30.226 124.714 90)
 			(hide yes)
 			(show_name no)
@@ -7648,7 +7648,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 147.32 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -7735,7 +7735,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 116.84 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -8051,7 +8051,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 30.226 33.274 90)
 			(hide yes)
 			(show_name no)
@@ -8132,7 +8132,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 104.14 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -8216,7 +8216,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 236.22 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -8240,7 +8240,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 236.22 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -8300,7 +8300,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 147.32 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8324,7 +8324,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 147.32 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8385,7 +8385,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 82.296 84.074 90)
 			(hide yes)
 			(show_name no)
@@ -8621,7 +8621,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 92.4052 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -8703,7 +8703,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 40.3352 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -8784,7 +8784,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 248.92 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8868,7 +8868,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 269.24 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -8955,7 +8955,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 180.34 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -8979,7 +8979,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 180.34 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -9039,7 +9039,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 180.34 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -9126,7 +9126,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 180.34 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -9150,7 +9150,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 180.34 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -9210,7 +9210,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 269.24 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -9452,7 +9452,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 82.296 53.594 90)
 			(hide yes)
 			(show_name no)
@@ -9534,7 +9534,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 92.4052 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -9616,7 +9616,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 30.226 63.754 90)
 			(hide yes)
 			(show_name no)
@@ -9697,7 +9697,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 203.2 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -9938,7 +9938,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 38.1 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -10331,7 +10331,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 82.296 33.274 90)
 			(hide yes)
 			(show_name no)
@@ -10489,7 +10489,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 213.36 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -10576,7 +10576,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 248.92 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -10660,7 +10660,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 170.18 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -10744,7 +10744,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 246.38 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -10831,7 +10831,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 50.8 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -11223,7 +11223,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 170.18 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -11462,7 +11462,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 137.16 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -11549,7 +11549,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 116.84 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -11633,7 +11633,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 147.32 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -11657,7 +11657,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 147.32 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -11717,7 +11717,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 213.36 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -11804,7 +11804,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 38.1 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -11966,7 +11966,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 82.296 63.754 90)
 			(hide yes)
 			(show_name no)
@@ -12047,7 +12047,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 246.38 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -12071,7 +12071,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 246.38 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -12131,7 +12131,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 71.12 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -12218,7 +12218,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 50.8 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -12302,7 +12302,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 236.22 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -12463,7 +12463,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 71.12 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -12782,7 +12782,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 182.88 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -12944,7 +12944,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 170.18 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -13028,7 +13028,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 170.18 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -13052,7 +13052,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 170.18 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -13112,7 +13112,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 180.34 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -13277,7 +13277,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 30.226 53.594 90)
 			(hide yes)
 			(show_name no)
@@ -13669,7 +13669,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 30.226 23.114 90)
 			(hide yes)
 			(show_name no)
@@ -13828,7 +13828,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 30.226 84.074 90)
 			(hide yes)
 			(show_name no)
@@ -14064,7 +14064,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 213.36 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -14088,7 +14088,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 213.36 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -14149,7 +14149,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 92.4052 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -14308,7 +14308,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 236.22 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -14470,7 +14470,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 40.3352 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -14551,7 +14551,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 38.1 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -14575,7 +14575,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Not fitted. If fitted, use a 0.5 W 0805 such as Panasonic ERJ-P6W, for a reversed battery"
 			(at 38.1 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -14635,7 +14635,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 182.88 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -14719,7 +14719,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 137.16 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -14806,7 +14806,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 104.14 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -14890,7 +14890,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 104.14 179.07 0)
 			(hide yes)
 			(show_name no)

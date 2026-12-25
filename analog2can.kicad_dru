@@ -25,7 +25,7 @@
 	(constraint hole_clearance (min 0.2mm))
 )
 (rule Minimum_thermal_relief_spoke_count_1
-	(constraint min_resolved_spokes 4)
+	(constraint min_resolved_spokes 2)
 )
 (rule Minimum_annular_width_1
 	(constraint annular_width (min 0.2mm))
