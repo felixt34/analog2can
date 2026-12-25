@@ -1,12 +1,12 @@
 # Analog to CAN firmware
 
-Reads the 8 analog and 4 frequency inputs, applies the calibrations stored on the
+Reads the 16 analog inputs, applies the calibrations stored on the
 board and sends everything on CAN. Two targets share all the code in `app/`:
 
 | Target | Chip | Status |
 |---|---|---|
 | `nucleo_f446` | NUCLEO-F446RE, for debugging | Compiles. Start-up, calibration, saving and restart checked on an emulated chip with a simulated ADC. Not yet run on a real Nucleo. |
-| `board_u535` | STM32U535CBT6, the real board | Compiles. Never run: test every item in "First test" on it. |
+| `board_u535` | STM32U535RBT6, the real board | Compiles. Never run: test every item in "First test" on it. |
 
 ## Build on Windows
 
@@ -50,7 +50,12 @@ Without a divider the reading is 82.9 / 49.9 = 1.661 times too high: 3.3 V reads
 | Analog 6 | PC3 | CN7 pin 37 |
 | Analog 7 | PA6 | D12 |
 | Analog 8 | PA7 | D11 |
-| Frequency 1 to 4 | PB6, PB7, PB8, PB9 | D10, CN7 pin 21, D15, D14 |
+| Analog 9 | PC4 | CN10 pin 34 |
+| Analog 10 | PC5 | CN10 pin 6 |
+| Analog 11 | PB0 | A3 |
+| Analog 12 | PB1 | CN10 pin 24 |
+| Analog 13 | PA4 | A2 |
+| Analog 14 to 16 | none left | always read 0 mV |
 | CAN RX, CAN TX | PA11, PA12 | CN10 pin 14, CN10 pin 12 |
 | Fault LED (optional, 330 Ω to ground) | PC10 | CN7 pin 1 |
 
@@ -66,11 +71,10 @@ resistor at each end of the bus. The PC app needs neither: it uses the USB cable
    5482 and does not jump. Unconnected inputs float and show anything.
 4. Compare with a multimeter at three positions: pin volts × 1661 = displayed mV, within
    about 1 % (the Nucleo's 3.3 V supply is the reference, so its tolerance shows here).
-5. 3.3 V square wave of 100 Hz and 1 kHz on D10: Frequency 1 agrees within 0.2 Hz plus the generator's own error.
-6. Calibrate one channel, save, unplug, plug back in: the calibration is still there.
+5. Calibrate one channel, save, unplug, plug back in: the calibration is still there.
    Saving stops the Nucleo for 1 to 2 s (one large flash sector). The real board has
    small pages and only skips a few messages.
-7. With a transceiver and a CAN adapter: the messages below arrive at their rates, also
+6. With a transceiver and a CAN adapter: the messages below arrive at their rates, also
    after shorting CAN H to CAN L for a few seconds.
 
 ## CAN messages
@@ -83,20 +87,26 @@ calibration.
 |---|---|---|
 | base + 0 | 500 Hz | Analog 1 to 4, calibrated, int16 |
 | base + 1 | 100 Hz | Analog 5 to 8, calibrated, int16 |
-| base + 2 | 100 Hz | Frequency 1 to 4, uint16, 0.2 Hz per count |
-| base + 3 | 10 Hz | Sensor 5 V A and B (uint16, mV), faults (16 bits, see `app/messages.h`), battery (0.1 V), counter |
-| base + 4, + 5 | 10 Hz | Analog 1 to 8 before calibration, uint16, 0.1 mV per count |
+| base + 2, + 7 | 100 Hz | Analog 9 to 12, analog 13 to 16, calibrated, int16 |
+| base + 3 | 10 Hz | Sensor 5 V A and B (uint16, mV), faults (24 bits, see `app/messages.h`), battery (0.1 V) |
+| base + 4, + 5, + 8, + 9 | 10 Hz | Analog 1 to 16 before calibration, uint16, 0.1 mV per count |
 | base + 6 (RUSH only) | 500 Hz | Front heave, front roll, rear heave, rear roll, int16, 0.005 mm and 0.0005° per count |
 | base + E, + F | on request | PC app commands and replies |
 
 An analog value of -32768 means that no valid calibration exists. Heave and roll of an
 axle are -32768 when one of its pots is faulty or not calibrated.
 
-A frame is at most 135 bits, so the default 500 + 100 + 100 + 30 = 730 frames/s is
-98.6 kbit/s: 9.9 % of a 1 Mbit/s bus. At 250 kbit/s set `fast_divider = 2`: analog 1 to 4
-at 250 Hz, 480 frames/s, 64.8 kbit/s, 25.9 %. RUSH's heave and roll message adds as many
-frames as analog 1 to 4: 1230 frames/s, 166 kbit/s, 16.6 % at 1 Mbit/s, but 39.4 % at 250 kbit/s
-with `fast_divider = 2`, which is a lot next to an ECU.
+A frame is at most 135 bits. The board sends 500 + 3 x 100 + 5 x 10 = 850 frames/s, and RUSH
+500 more for heave and roll:
+
+| Bus | FSAE (850 frames/s, 114.8 kbit/s) | RUSH (1350 frames/s, 182.3 kbit/s) |
+|---|---|---|
+| 1 Mbit/s | 11.5 % | 18.2 % |
+| 500 kbit/s | 23.0 % | 36.5 % |
+| 250 kbit/s, `fast_divider = 2` (fast messages at 250 Hz) | 32.4 % | 45.9 %, too much next to an ECU |
+
+A calibration saved by firmware version 1 (8 inputs) is not read by version 2: the board
+reports "No valid calibration". Open the car's file in the app and save it to the board again.
 
 ## Heave and roll on RUSH
 

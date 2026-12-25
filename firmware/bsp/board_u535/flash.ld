@@ -1,4 +1,4 @@
-/* STM32U535CB, 128 KB flash. The last 16 KB hold the calibrations. */
+/* STM32U535RB, 128 KB flash. The last 16 KB hold the calibrations. */
 ENTRY(Reset_Handler)
 _estack = ORIGIN(RAM) + LENGTH(RAM);
 MEMORY

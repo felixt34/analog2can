@@ -47,7 +47,6 @@ class Sim:
         shutil.copy(library, path)
         self.c = ctypes.CDLL(str(path))
         self.c.sim_set_mv.argtypes = [ctypes.c_uint, ctypes.c_double]
-        self.c.sim_set_hz.argtypes = [ctypes.c_uint, ctypes.c_double]
         self.c.sim_cut_power_after.argtypes = [ctypes.c_long]
         self.c.sim_flash.restype = ctypes.POINTER(ctypes.c_uint8)
         self.c.sim_flash_blank()
@@ -76,11 +75,11 @@ class Sim:
 
     def analog(self):
         frames = self.frames()
-        d = [[f for f in frames if f[1] == 0x6A0 + o][-1][2] for o in (0, 1)]
-        return list(struct.unpack("<8h", d[0] + d[1]))
+        d = [[f for f in frames if f[1] == 0x6A0 + o][-1][2] for o in (0, 1, 2, 7)]
+        return list(struct.unpack("<16h", b"".join(d)))
 
     def faults(self):
-        return struct.unpack("<H", self.last(3)[4:6])[0]
+        return int.from_bytes(self.last(3)[4:7], "little") & 0x7FFFFF
 
 
 class SimBus:

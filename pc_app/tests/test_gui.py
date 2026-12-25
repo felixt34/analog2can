@@ -41,7 +41,7 @@ def test_calibrate_a_shock_pot_from_start_to_finish(app, sim, tmp_path, monkeypa
     app.port.set("COM3")
     app.connect_button.invoke()
     spin(app, until=lambda: app.board)
-    assert app.message.get() == "Connected to RUSH, firmware 1"
+    assert app.message.get() == "Connected to RUSH, firmware 2"
 
     app.name.set("Shock FL")
     app.unit.set("mm")

@@ -8,10 +8,10 @@ import struct
 import zlib
 from dataclasses import asdict, dataclass, field
 
-CHANNELS = 8
+CHANNELS = 16
 POINTS = 16
 MAGIC = 0x31433241
-VERSION = 1
+VERSION = 2
 
 NONE, LINEAR, TABLE = 0, 1, 2
 TYPE_NAMES = {NONE: "none", LINEAR: "linear", TABLE: "table"}
@@ -122,6 +122,9 @@ class Image:
         if data.pop("format", None) != "a2c-calibration-1":
             raise ValueError("this is not a calibration file")
         data["channels"] = [Channel(**c) for c in data["channels"]]
-        if len(data["channels"]) != CHANNELS:
+        if len(data["channels"]) > CHANNELS:
             raise ValueError(f"expected {CHANNELS} channels")
+        # Files from before the board had 16 inputs hold 8.
+        for i in range(len(data["channels"]), CHANNELS):
+            data["channels"].append(Channel(name=f"Analog {i + 1}"))
         return cls(**data)

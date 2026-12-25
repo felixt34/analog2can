@@ -15,6 +15,9 @@ HELLO, UNLOCK, READ, WRITE, APPLY, SAVE, RELOAD = range(1, 8)
 KEY = b"A2CU"
 PROTOCOL = 1
 INVALID = -32768
+# Message offset: first channel in it (firmware/app/messages.h)
+ANALOG = {0: 0, 1: 4, 2: 8, 7: 12}
+RAW = {4: 0, 5: 4, 8: 8, 9: 12}
 ERRORS = {
     1: "the board is locked",
     2: "bad address",
@@ -24,7 +27,7 @@ ERRORS = {
     6: "the board could not write its memory",
     7: "command not known by this firmware",
 }
-FAULTS = [f"Analog {i}" for i in range(1, 9)] + [
+FAULTS = [f"Analog {i}" for i in range(1, 17)] + [
     "Low battery", "Sensor 5 V, plug A", "Sensor 5 V, plug B", "No valid calibration",
     "Restarted by watchdog", "CAN bus-off happened", "ADC overrun happened",
 ]
@@ -40,22 +43,20 @@ class Status:
     sensor_a_v: float
     sensor_b_v: float
     faults: list
-    counter: int
 
 
 class Board:
     def __init__(self, bus, base_id: int = 0x6A0):
         self.bus = bus
         self.base = base_id
-        self.raw_mv = [None] * 8
-        self.counts = [None] * 8
-        self.hz = [None] * 4
+        self.raw_mv = [None] * 16
+        self.counts = [None] * 16
         self.status = None
         self.suspension = None  # front heave mm, front roll deg, rear heave, rear roll
         self.last_rx = 0.0
         self.error = None
-        self._mv_log = []  # (time, [8 mV], supply correction) for averaging
-        self._half = None
+        self._mv_log = []  # (time, [16 mV], supply corrections) for averaging
+        self._raw = {}  # first mV of each raw message of the present round
         self._tag = 0
         self._replies = queue.Queue()
         self._lock = threading.Lock()
@@ -84,42 +85,47 @@ class Board:
         if not 0 <= offset <= 0xF:
             return
         self.last_rx = time.monotonic()
-        if offset in (0, 1):
-            self.counts[4 * offset:4 * offset + 4] = struct.unpack("<4h", d)
-        elif offset == 2:
-            self.hz = [n * 0.2 for n in struct.unpack("<4H", d)]
+        if offset in ANALOG:
+            first = ANALOG[offset]
+            self.counts[first:first + 4] = struct.unpack("<4h", d)
         elif offset == 3:
-            a, b, flags, battery, counter = struct.unpack("<HHHBB", d)
+            a, b, channels, board, battery = struct.unpack("<HHHBB", d)
+            flags = channels | board << 16
             self.status = Status(
                 battery / 10, a / 1000, b / 1000,
-                [name for i, name in enumerate(FAULTS) if flags >> i & 1], counter)
-        elif offset == 4:
-            self._half = [n * 0.1 for n in struct.unpack("<4H", d)]
-        elif offset == 5 and self._half is not None:
-            mv = self._half + [n * 0.1 for n in struct.unpack("<4H", d)]
-            self._half = None
-            self.raw_mv = mv
-            with self._lock:
-                self._mv_log = self._mv_log[-99:] + [(self.last_rx, mv, self.supply_correction())]
+                [name for i, name in enumerate(FAULTS) if flags >> i & 1])
+        elif offset in RAW:
+            self._raw[RAW[offset]] = [n * 0.1 for n in struct.unpack("<4H", d)]
+            if offset == max(RAW):  # the board sends all of them together, this one last
+                if len(self._raw) == len(RAW):
+                    self._on_raw([v for first in sorted(self._raw) for v in self._raw[first]])
+                self._raw = {}
         elif offset == 6:
             self.suspension = [None if n == INVALID else n * k for n, k in
                                zip(struct.unpack("<4h", d), (0.005, 0.0005) * 2)]
         elif offset == 0xF:
             self._replies.put(d)
 
-    def supply_correction(self) -> float:
+    def supply_correction(self, channel: int) -> float:
         """What the firmware multiplies a ratiometric channel by (measure() in app.c)."""
         s = self.status
-        if s is None or s.sensor_a_v == 0 or "Sensor 5 V, plug A" in s.faults:
+        plug = "A" if channel < 8 else "B"
+        if s is None or s.sensor_a_v == 0 or f"Sensor 5 V, plug {plug}" in s.faults:
             return 1.0  # not measured (Nucleo) or out of range
-        return 5.0 / s.sensor_a_v
+        return 5.0 / (s.sensor_a_v if channel < 8 else s.sensor_b_v)
+
+    def _on_raw(self, mv):
+        self.raw_mv = mv
+        with self._lock:
+            self._mv_log = self._mv_log[-99:] + [
+                (self.last_rx, mv, [self.supply_correction(i) for i in range(16)])]
 
     def average_mv(self, channel: int, ratiometric=False, seconds: float = 1.0) -> tuple:
         """Mean and spread (max - min) of the last seconds, in the millivolts that
         the firmware feeds to the calibration."""
         since = time.monotonic() - seconds
         with self._lock:
-            values = [mv[channel] * (k if ratiometric else 1)
+            values = [mv[channel] * (k[channel] if ratiometric else 1)
                       for t, mv, k in self._mv_log if t >= since]
         if len(values) < 3:
             raise BoardError("no fresh data from the board")

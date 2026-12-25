@@ -34,17 +34,20 @@ def export(img: Image, base_id: int = 0x6A0, suspension: bool = False) -> str:
     messages = [
         ("A2C_Analog_1_4", 0, analog(0)),
         ("A2C_Analog_5_8", 1, analog(4)),
-        ("A2C_Frequency", 2,
-         [_signal(f"Frequency_{i + 1}", 16 * i, 16, False, 0.2, "Hz") for i in range(4)]),
+        ("A2C_Analog_9_12", 2, analog(8)),
+        ("A2C_Analog_13_16", 7, analog(12)),
         ("A2C_Status", 3, [
             _signal("Sensor_5V_A", 0, 16, False, 0.001, "V"),
             _signal("Sensor_5V_B", 16, 16, False, 0.001, "V"),
-            _signal("Board_Faults", 32, 16, False, 1, ""),
-            _signal("Board_Battery", 48, 8, False, 0.1, "V"),
-            _signal("Board_Counter", 56, 8, False, 1, ""),
+            _signal("Channel_Faults", 32, 16, False, 1, ""),
+            _signal("Board_Faults", 48, 7, False, 1, ""),
+            _signal("Board_Alive", 55, 1, False, 1, ""),
+            _signal("Board_Battery", 56, 8, False, 0.1, "V"),
         ]),
         ("A2C_Raw_1_4", 4, raw(0)),
         ("A2C_Raw_5_8", 5, raw(4)),
+        ("A2C_Raw_9_12", 8, raw(8)),
+        ("A2C_Raw_13_16", 9, raw(12)),
     ]
     if suspension:
         messages.append(("A2C_Suspension", 6, [

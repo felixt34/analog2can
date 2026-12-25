@@ -8,12 +8,10 @@
 
 const uint32_t bsp_adc_full_scale = 16384;
 const bool bsp_has_monitors = true;
-const uint32_t bsp_freq_timer_hz = 80000000;
 
-static double   input_mv[ADC_INPUTS];
-static double   input_hz[4], edge_phase[4];
-static uint32_t edges[4], last_edge[4];
-static uint32_t now_ms, timer;
+static double   input_mv[ADC_INPUTS + MONITORS]; /* the monitors come last */
+static uint32_t now_ms;
+static uint8_t  monitor;
 static uint16_t block[ADC_BLOCK_SCANS * ADC_INPUTS];
 static bool     block_ready, overrun, bus_off, disconnected;
 static unsigned mailboxes, restarts, aborts, feeds;
@@ -32,15 +30,14 @@ static long     flash_budget = -1; /* bytes until the power is cut, -1 = never *
 void sim_init(void)
 {
     now_ms = 0;
-    input_mv[ADC_IN_BATTERY] = 12600;
-    input_mv[ADC_IN_5V_A] = input_mv[ADC_IN_5V_B] = 5000;
+    input_mv[ADC_INPUTS + MONITOR_BATTERY] = 12600;
+    input_mv[ADC_INPUTS + MONITOR_5V_A] = input_mv[ADC_INPUTS + MONITOR_5V_B] = 5000;
     app_init();
 }
 void sim_flash_blank(void) { memset(flash, 0xFF, sizeof flash); }
 uint8_t *sim_flash(unsigned area) { return flash[area]; }
 void sim_cut_power_after(long bytes) { flash_budget = bytes; }
 void sim_set_mv(unsigned input, double mv) { input_mv[input] = mv; }
-void sim_set_hz(unsigned ch, double hz) { input_hz[ch] = hz; }
 void sim_set_bus_off(bool on) { bus_off = on; }
 void sim_set_disconnected(bool on) { disconnected = on; }
 unsigned sim_restarts(void) { return restarts; }
@@ -64,29 +61,21 @@ unsigned sim_uart_take(uint8_t *out)
     return n;
 }
 
+static double adc_counts(unsigned input)
+{
+    double k = input == ADC_INPUTS + MONITOR_BATTERY ? 111.0 / 11.0 : 82.9 / 49.9;
+    double n = input_mv[input] / k / 3300.0 * 16384.0;
+    return n > 16383 ? 16383 : n < 0 ? 0 : n;
+}
+
 void sim_run(unsigned blocks)
 {
     while (blocks--) {
-        for (unsigned i = 0; i < ADC_INPUTS; i++) {
-            double k = i == ADC_IN_BATTERY ? 111.0 / 11.0 : 82.9 / 49.9;
-            double n = input_mv[i] / k / 3300.0 * 16384.0;
-            if (n > 16383) n = 16383;
-            if (n < 0) n = 0;
+        for (unsigned i = 0; i < ADC_INPUTS; i++)
             for (unsigned s = 0; s < ADC_BLOCK_SCANS; s++) /* spread the rounding */
-                block[s * ADC_INPUTS + i] = (uint16_t)(n + (s + 0.5) / ADC_BLOCK_SCANS);
-        }
-        uint32_t ticks = bsp_freq_timer_hz / 500;
-        for (unsigned ch = 0; ch < 4; ch++) {
-            double step = input_hz[ch] / bsp_freq_timer_hz;
-            double end = edge_phase[ch] + ticks * step;
-            while (end >= 1.0) {
-                end -= 1.0;
-                edges[ch]++;
-                last_edge[ch] = timer + ticks - (uint32_t)(end / step);
-            }
-            edge_phase[ch] = end;
-        }
-        timer += ticks;
+                block[s * ADC_INPUTS + i] =
+                    (uint16_t)(adc_counts(i) + (s + 0.5) / ADC_BLOCK_SCANS);
+        monitor = (uint8_t)((monitor + 1) % MONITORS);
         now_ms += 2;
         block_ready = true;
         for (unsigned i = 0; i < 6; i++) {
@@ -98,21 +87,14 @@ void sim_run(unsigned blocks)
 }
 
 /* ---- bsp.h ---- */
-const uint16_t *bsp_adc_take_block(void)
+bool bsp_adc_take_block(adc_block_t *out)
 {
-    if (!block_ready) return NULL;
+    if (!block_ready) return false;
     block_ready = false;
-    return block;
+    *out = (adc_block_t){ block, monitor, (uint16_t)(adc_counts(ADC_INPUTS + monitor) + 0.5) };
+    return true;
 }
 bool bsp_adc_overrun(void) { bool o = overrun; overrun = false; return o; }
-uint32_t bsp_freq_now(void) { return timer; }
-uint32_t bsp_freq_take(unsigned ch, uint32_t *last)
-{
-    uint32_t n = edges[ch];
-    edges[ch] = 0;
-    *last = last_edge[ch];
-    return n;
-}
 bool bsp_can_init(uint32_t bitrate, uint16_t rx_id) { (void)bitrate; (void)rx_id; return true; }
 bool bsp_can_send(uint16_t id, const uint8_t data[8])
 {

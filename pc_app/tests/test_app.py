@@ -1,5 +1,6 @@
 """The PC app's own code, and the app talking to the firmware code."""
 
+import json
 import os
 import pty
 import struct
@@ -82,7 +83,7 @@ def test_dbc_is_valid_and_decodes():
     assert db.get_message_by_name("A2C_Analog_1_4").decode(
         (2500).to_bytes(2, "little") + bytes(6))["Shock_FL"] == pytest.approx(25.0)
     assert db.get_message_by_name("A2C_Analog_5_8").get_signal_by_name("Oil_temp").unit == "°C"
-    assert [m.frame_id for m in db.messages] == [0x6A0 + i for i in range(7)]
+    assert sorted(m.frame_id for m in db.messages) == [0x6A0 + i for i in range(10)]
     decoded = db.get_message_by_name("A2C_Suspension").decode(struct.pack("<4h", 2500, -3000, 0, 0))
     assert (decoded["Front_Heave"], decoded["Front_Roll"]) == pytest.approx((12.5, -1.5))
 
@@ -93,7 +94,7 @@ def test_app_calibrates_the_firmware(sim, make_sim, lose_every):
         sim.c.sim_set_mv(ch, mv)
     b = Board(SimBus(sim, lose_every))
     try:
-        assert b.hello() == 1
+        assert b.hello() == 2
         assert b.read().channels[0].name == "Analog 1"
         img = example()
         b.save(img)
@@ -113,7 +114,7 @@ def test_app_calibrates_the_firmware(sim, make_sim, lose_every):
 
 def test_points_follow_the_5v_supply_like_the_firmware(sim):
     """A line fitted at 4.90 V must give the same value on the board."""
-    sim.c.sim_set_mv(9, 4900)
+    sim.c.sim_set_mv(17, 4900)
     b = Board(SimBus(sim))
     try:
         points = []
@@ -126,7 +127,7 @@ def test_points_follow_the_5v_supply_like_the_firmware(sim):
         img.channels[0].ratiometric, img.channels[0].count_size = True, 0.01
         fit.apply_points(img.channels[0], points, LINEAR)
         b.apply(img)
-        sim.c.sim_set_mv(9, 5100)
+        sim.c.sim_set_mv(17, 5100)
         sim.c.sim_set_mv(0, 2550)  # half of the supply
         time.sleep(0.5)
         assert b.counts[0] * 0.01 == pytest.approx(25, abs=0.03)
@@ -188,3 +189,11 @@ def test_through_a_real_serial_port_with_slcan(sim):
         thread.join()
         os.close(master)
         os.close(slave)
+
+
+def test_files_from_the_8_input_version_still_open():
+    data = json.loads(example().to_json())
+    data["channels"] = data["channels"][:8]
+    img = Image.from_json(json.dumps(data))
+    assert len(img.channels) == 16 and img.channels[15].name == "Analog 16"
+    assert img.channels[0] == example().channels[0]

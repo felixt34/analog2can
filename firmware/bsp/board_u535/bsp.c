@@ -1,24 +1,26 @@
-/* The real board: STM32U535CBT6. Pins from the schematic in the KiCad project.
+/* The real board: STM32U535RBT6. Pin map agreed with the KiCad project.
  *
- * Analog 1-8         PA0 to PA7        ADC1 channels 5 to 12
- * Battery, 5 V A, B  PB0 PB1 PB2       ADC1 channels 15, 16, 17
- * Frequency 1-4      PB6 to PB9        TIM4, 32-bit
- * CAN RX, TX         PA11 PA12         FDCAN1, classic frames only
- * Serial (J1)        PA9 PA10          USART1
- * LEDs               PC13 running, PC14 fault
+ * Analog 1-8     PA0 to PA7                 ADC1 channels 5 to 12
+ * Analog 9-16    PC0 to PC5, PB0, PB1       ADC1 channels 1 to 4, 13 to 16
+ * Monitors       PB2, ADC1 channel 17, from a 74HC4051: S0 = PB12, S1 = PB13
+ *                (0 battery, 1 sensor 5 V A, 2 sensor 5 V B)
+ * CAN RX, TX     PA11 PA12                  FDCAN1, classic frames only
+ * Serial (J1)    PA9 PA10                   USART1
+ * LEDs           PC13 running, PC14 fault
  *
  * Clocks: 16 MHz crystal -> 80 MHz core and buses; CAN and ADC run straight
  * from the crystal. */
 #include <string.h>
 
 #include "stm32u5xx_hal.h"
+#define ADC_WIRED ADC_INPUTS
 #include "../common.h"
 #include "app_config.h"
 #include "messages.h"
 
 const uint32_t bsp_adc_full_scale = 16384;
 const bool bsp_has_monitors = true;
-const uint32_t bsp_freq_timer_hz = 80000000;
+#define TIMER_HZ 80000000u
 
 static ADC_HandleTypeDef   adc;
 static DMA_HandleTypeDef   adc_dma_ch;
@@ -97,15 +99,32 @@ void NMI_Handler(void)
 }
 
 /* ---- ADC ---- */
+static void monitor_select(unsigned monitor)
+{
+    GPIOB->BSRR = (GPIO_PIN_12 | GPIO_PIN_13) << 16 | monitor << 12; /* set wins over reset */
+}
+
+/* Runs as the last scan of a block ends, so this is the reading of the scan before
+ * it, 1.6 ms or more after the multiplexer moved. */
+static uint16_t monitor_read(const uint16_t *block)
+{
+    (void)block;
+    return (uint16_t)ADC1->JDR1;
+}
+
+bool bsp_adc_take_block(adc_block_t *out) { return adc_take(out); }
+
 static void adc_init(void)
 {
     static const uint32_t channel[ADC_INPUTS] = {
         ADC_CHANNEL_5, ADC_CHANNEL_6, ADC_CHANNEL_7, ADC_CHANNEL_8, ADC_CHANNEL_9, ADC_CHANNEL_10,
-        ADC_CHANNEL_11, ADC_CHANNEL_12, ADC_CHANNEL_15, ADC_CHANNEL_16, ADC_CHANNEL_17 };
+        ADC_CHANNEL_11, ADC_CHANNEL_12, ADC_CHANNEL_1, ADC_CHANNEL_2, ADC_CHANNEL_3, ADC_CHANNEL_4,
+        ADC_CHANNEL_13, ADC_CHANNEL_14, ADC_CHANNEL_15, ADC_CHANNEL_16 };
     static const uint32_t rank[ADC_INPUTS] = {
         ADC_REGULAR_RANK_1, ADC_REGULAR_RANK_2, ADC_REGULAR_RANK_3, ADC_REGULAR_RANK_4,
         ADC_REGULAR_RANK_5, ADC_REGULAR_RANK_6, ADC_REGULAR_RANK_7, ADC_REGULAR_RANK_8,
-        ADC_REGULAR_RANK_9, ADC_REGULAR_RANK_10, ADC_REGULAR_RANK_11 };
+        ADC_REGULAR_RANK_9, ADC_REGULAR_RANK_10, ADC_REGULAR_RANK_11, ADC_REGULAR_RANK_12,
+        ADC_REGULAR_RANK_13, ADC_REGULAR_RANK_14, ADC_REGULAR_RANK_15, ADC_REGULAR_RANK_16 };
 
     HAL_PWREx_EnableVddA();
     __HAL_RCC_ADC12_CLK_ENABLE();
@@ -114,6 +133,9 @@ static void adc_init(void)
     pins(GPIOA, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_5 |
          GPIO_PIN_6 | GPIO_PIN_7, GPIO_MODE_ANALOG, 0, 0);
     pins(GPIOB, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2, GPIO_MODE_ANALOG, 0, 0);
+    pins(GPIOC, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_5,
+         GPIO_MODE_ANALOG, 0, 0);
+    pins(GPIOB, GPIO_PIN_12 | GPIO_PIN_13, GPIO_MODE_OUTPUT_PP, GPIO_SPEED_FREQ_LOW, 0);
 
     adc.Instance = ADC1;
     adc.Init = (ADC_InitTypeDef){
@@ -132,6 +154,17 @@ static void adc_init(void)
             .SingleDiff = ADC_SINGLE_ENDED, .OffsetNumber = ADC_OFFSET_NONE };
         ok &= HAL_ADC_ConfigChannel(&adc, &c) == HAL_OK;
     }
+    /* A scan holds 16 channels at most. The 17th, the monitors, is converted by the
+     * injected group, which the hardware starts after each scan. */
+    ADC_InjectionConfTypeDef monitor = {
+        .InjectedChannel = ADC_CHANNEL_17, .InjectedRank = ADC_INJECTED_RANK_1,
+        .InjectedSamplingTime = ADC_SAMPLETIME_68CYCLES, .InjectedSingleDiff = ADC_SINGLE_ENDED,
+        .InjectedOffsetNumber = ADC_OFFSET_NONE, .InjectedNbrOfConversion = 1,
+        .InjectedDiscontinuousConvMode = DISABLE, .AutoInjectedConv = ENABLE,
+        .ExternalTrigInjecConv = ADC_INJECTED_SOFTWARE_START,
+        .ExternalTrigInjecConvEdge = ADC_EXTERNALTRIGINJECCONV_EDGE_NONE,
+        .InjecOversamplingMode = DISABLE };
+    ok &= HAL_ADCEx_InjectedConfigChannel(&adc, &monitor) == HAL_OK;
     ok &= HAL_ADCEx_Calibration_Start(&adc, ADC_CALIB_OFFSET_LINEARITY, ADC_SINGLE_ENDED) == HAL_OK;
 
     /* One DMA block that restarts itself for ever. */
@@ -165,7 +198,7 @@ static void adc_init(void)
     (void)ok; /* without ADC blocks the watchdog resets the board and flags it */
 
     TIM6->PSC = 0;
-    TIM6->ARR = bsp_freq_timer_hz / ADC_SCAN_HZ - 1u;
+    TIM6->ARR = TIMER_HZ / ADC_SCAN_HZ - 1u;
     TIM6->CR2 = TIM_CR2_MMS_1; /* trigger output on update */
     TIM6->EGR = TIM_EGR_UG;
     TIM6->CR1 = TIM_CR1_CEN;
@@ -174,36 +207,6 @@ static void adc_init(void)
 void GPDMA1_Channel0_IRQHandler(void) { HAL_DMA_IRQHandler(&adc_dma_ch); }
 void HAL_ADC_ConvHalfCpltCallback(ADC_HandleTypeDef *h) { (void)h; adc_block_done(0); }
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *h) { (void)h; adc_block_done(1); }
-
-/* ---- Frequency ---- */
-static void freq_init(void)
-{
-    __HAL_RCC_TIM4_CLK_ENABLE();
-    pins(GPIOB, GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_8 | GPIO_PIN_9,
-         GPIO_MODE_AF_PP, GPIO_SPEED_FREQ_LOW, GPIO_AF2_TIM4);
-    TIM4->ARR = 0xFFFFFFFFu;
-    /* Rising edges, ignoring pulses shorter than 8 x 32 / 80 MHz = 3.2 us. */
-    TIM4->CCMR1 = TIM_CCMR1_CC1S_0 | TIM_CCMR1_IC1F | TIM_CCMR1_CC2S_0 | TIM_CCMR1_IC2F;
-    TIM4->CCMR2 = TIM_CCMR2_CC3S_0 | TIM_CCMR2_IC3F | TIM_CCMR2_CC4S_0 | TIM_CCMR2_IC4F;
-    TIM4->CCER = TIM_CCER_CC1E | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC4E;
-    TIM4->EGR = TIM_EGR_UG;
-    TIM4->SR = 0;
-    TIM4->DIER = TIM_DIER_CC1IE | TIM_DIER_CC2IE | TIM_DIER_CC3IE | TIM_DIER_CC4IE;
-    HAL_NVIC_SetPriority(TIM4_IRQn, 1, 0);
-    HAL_NVIC_EnableIRQ(TIM4_IRQn);
-    TIM4->CR1 = TIM_CR1_CEN;
-}
-
-void TIM4_IRQHandler(void)
-{
-    uint32_t sr = TIM4->SR;
-    TIM4->SR = ~(sr & (TIM_SR_CC1OF | TIM_SR_CC2OF | TIM_SR_CC3OF | TIM_SR_CC4OF));
-    for (unsigned ch = 0; ch < 4; ch++)
-        if (sr & (TIM_SR_CC1IF << ch)) /* reading CCR clears the flag */
-            edge_seen(ch, (&TIM4->CCR1)[ch], sr & (TIM_SR_CC1OF << ch));
-}
-
-uint32_t bsp_freq_now(void) { return TIM4->CNT; }
 
 /* ---- CAN ---- */
 bool bsp_can_init(uint32_t bitrate, uint16_t rx_id)
@@ -368,7 +371,6 @@ void bsp_init(void)
     clock_init();
     bsp_can_init(app_config.bitrate, (uint16_t)(app_config.base_id + MSG_CMD));
     uart_init();
-    freq_init();
 
     wdg.Instance = IWDG;
     wdg.Init = (IWDG_InitTypeDef){ /* LSI 32 kHz / 128 = 250 Hz, 25 counts = 100 ms */

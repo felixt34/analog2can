@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define CAL_CHANNELS 8u
+#define CAL_CHANNELS 16u
 #define CAL_POINTS   16u
 #define CAL_MAGIC    0x31433241u /* "A2C1" */
 
@@ -41,9 +41,9 @@ typedef struct {
     uint32_t crc;         /* CRC-32 (zlib) of everything above */
 } cal_image_t;
 
-#define CAL_VERSION 1u
+#define CAL_VERSION 2u
 _Static_assert(sizeof(cal_channel_t) == 172, "layout shared with the PC app");
-_Static_assert(sizeof(cal_image_t) == 1408, "layout shared with the PC app");
+_Static_assert(sizeof(cal_image_t) == 2784, "layout shared with the PC app");
 _Static_assert(sizeof(cal_image_t) % 16 == 0, "STM32U5 flash is written 16 bytes at a time");
 
 uint32_t crc32(const void *data, size_t len);

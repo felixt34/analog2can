@@ -1,17 +1,20 @@
 /* NUCLEO-F446RE, for debugging before the real board exists.
  *
- * Analog 1-8       PA0 PA1 PC0 PC1 PC2 PC3 PA6 PA7   (through 33k / 49.9k dividers!)
- * Battery, 5 V A, B  PA4 PB0 PB1                     (build with NUCLEO_MONITORS=ON)
- * Frequency 1-4    PB6 PB7 PB8 PB9                   (TIM4)
- * CAN RX, TX       PA11 PA12                         (add a 3.3 V transceiver)
- * Serial           PA2 PA3, through the USB cable
- * LEDs             PA5 (LD2) running, PC10 fault (optional external LED)
+ * Analog 1-8    PA0 PA1 PC0 PC1 PC2 PC3 PA6 PA7   (through 33k / 49.9k dividers!)
+ * Analog 9-13   PC4 PC5 PB0 PB1 PA4
+ * Analog 14-16  no pin left: always 0. (PA2 and PA3 are the serial port, PA5 the LED.)
+ * Monitors      PA4 instead of analog 13, from a 74HC4051 with S0 = PB12 and
+ *               S1 = PB13 as on the real board     (build with NUCLEO_MONITORS=ON)
+ * CAN RX, TX    PA11 PA12                          (add a 3.3 V transceiver)
+ * Serial        PA2 PA3, through the USB cable
+ * LEDs          PA5 (LD2) running, PC10 fault (optional external LED)
  *
  * Clocks: 8 MHz from the ST-LINK -> 128 MHz core, APB1 32 MHz (CAN), its timers
  * 64 MHz, APB2 64 MHz, ADC 32 MHz. */
 #include <string.h>
 
 #include "stm32f4xx_hal.h"
+#define ADC_WIRED 13u
 #include "../common.h"
 #include "app_config.h"
 #include "messages.h"
@@ -22,7 +25,7 @@
 
 const uint32_t bsp_adc_full_scale = 4096;
 const bool bsp_has_monitors = NUCLEO_MONITORS;
-const uint32_t bsp_freq_timer_hz = 64000000;
+#define TIMER_HZ 64000000u
 
 static ADC_HandleTypeDef  adc;
 static DMA_HandleTypeDef  adc_dma_ch;
@@ -84,11 +87,37 @@ void NMI_Handler(void)
 }
 
 /* ---- ADC ---- */
+#define PA4_INDEX (ADC_WIRED - 1u)
+
+static void monitor_select(unsigned monitor)
+{
+    GPIOB->BSRR = (GPIO_PIN_12 | GPIO_PIN_13) << 16 | monitor << 12; /* set wins over reset */
+}
+
+static uint16_t monitor_read(const uint16_t *block) /* the last scan: settled for longest */
+{
+    return block[(ADC_BLOCK_SCANS - 1u) * ADC_WIRED + PA4_INDEX];
+}
+
+/* Spread the wired inputs over the 16 that the application expects. */
+bool bsp_adc_take_block(adc_block_t *out)
+{
+    static uint16_t wide[ADC_BLOCK_SCANS * ADC_INPUTS];
+    if (!adc_take(out))
+        return false;
+    for (unsigned s = 0; s < ADC_BLOCK_SCANS; s++)
+        memcpy(&wide[s * ADC_INPUTS], &out->scans[s * ADC_WIRED],
+               (ADC_WIRED - NUCLEO_MONITORS) * sizeof wide[0]);
+    out->scans = wide;
+    return true;
+}
+
 static void adc_init(void)
 {
-    static const uint32_t channel[ADC_INPUTS] = {
+    static const uint32_t channel[ADC_WIRED] = {
         ADC_CHANNEL_0, ADC_CHANNEL_1, ADC_CHANNEL_10, ADC_CHANNEL_11, ADC_CHANNEL_12,
-        ADC_CHANNEL_13, ADC_CHANNEL_6, ADC_CHANNEL_7, ADC_CHANNEL_4, ADC_CHANNEL_8, ADC_CHANNEL_9 };
+        ADC_CHANNEL_13, ADC_CHANNEL_6, ADC_CHANNEL_7, ADC_CHANNEL_14, ADC_CHANNEL_15,
+        ADC_CHANNEL_8, ADC_CHANNEL_9, ADC_CHANNEL_4 };
 
     __HAL_RCC_ADC1_CLK_ENABLE();
     __HAL_RCC_DMA2_CLK_ENABLE();
@@ -96,7 +125,9 @@ static void adc_init(void)
     pins(GPIOA, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_4 | GPIO_PIN_6 | GPIO_PIN_7,
          GPIO_MODE_ANALOG, GPIO_NOPULL, 0);
     pins(GPIOB, GPIO_PIN_0 | GPIO_PIN_1, GPIO_MODE_ANALOG, GPIO_NOPULL, 0);
-    pins(GPIOC, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3, GPIO_MODE_ANALOG, GPIO_NOPULL, 0);
+    pins(GPIOC, GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_4 |
+         GPIO_PIN_5, GPIO_MODE_ANALOG, GPIO_NOPULL, 0);
+    pins(GPIOB, GPIO_PIN_12 | GPIO_PIN_13, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL, 0);
 
     adc_dma_ch.Instance = DMA2_Stream0;
     adc_dma_ch.Init = (DMA_InitTypeDef){
@@ -113,19 +144,19 @@ static void adc_init(void)
     adc.Init = (ADC_InitTypeDef){
         .ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV2, .Resolution = ADC_RESOLUTION_12B,
         .DataAlign = ADC_DATAALIGN_RIGHT, .ScanConvMode = ENABLE, .EOCSelection = ADC_EOC_SEQ_CONV,
-        .ContinuousConvMode = DISABLE, .NbrOfConversion = ADC_INPUTS, .DiscontinuousConvMode = DISABLE,
+        .ContinuousConvMode = DISABLE, .NbrOfConversion = ADC_WIRED, .DiscontinuousConvMode = DISABLE,
         .ExternalTrigConv = ADC_EXTERNALTRIGCONV_T3_TRGO,
         .ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_RISING, .DMAContinuousRequests = ENABLE };
     HAL_ADC_Init(&adc);
-    for (uint32_t i = 0; i < ADC_INPUTS; i++) {
+    for (uint32_t i = 0; i < ADC_WIRED; i++) {
         ADC_ChannelConfTypeDef c = {
             .Channel = channel[i], .Rank = i + 1u, .SamplingTime = ADC_SAMPLETIME_84CYCLES };
         HAL_ADC_ConfigChannel(&adc, &c);
     }
-    HAL_ADC_Start_DMA(&adc, (uint32_t *)adc_dma, 2u * ADC_BLOCK_SCANS * ADC_INPUTS);
+    HAL_ADC_Start_DMA(&adc, (uint32_t *)adc_dma, 2u * ADC_BLOCK_SCANS * ADC_WIRED);
 
     TIM3->PSC = 0;
-    TIM3->ARR = bsp_freq_timer_hz / ADC_SCAN_HZ - 1u;
+    TIM3->ARR = TIMER_HZ / ADC_SCAN_HZ - 1u;
     TIM3->CR2 = TIM_CR2_MMS_1; /* trigger output on update */
     TIM3->EGR = TIM_EGR_UG;
     TIM3->CR1 = TIM_CR1_CEN;
@@ -134,55 +165,6 @@ static void adc_init(void)
 void DMA2_Stream0_IRQHandler(void) { HAL_DMA_IRQHandler(&adc_dma_ch); }
 void HAL_ADC_ConvHalfCpltCallback(ADC_HandleTypeDef *h) { (void)h; adc_block_done(0); }
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *h) { (void)h; adc_block_done(1); }
-
-/* ---- Frequency: TIM4 is 16-bit here, so its wraps are counted ---- */
-static volatile uint32_t tim4_high;
-
-static void freq_init(void)
-{
-    __HAL_RCC_TIM4_CLK_ENABLE();
-    pins(GPIOB, GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_8 | GPIO_PIN_9,
-         GPIO_MODE_AF_PP, GPIO_PULLDOWN, GPIO_AF2_TIM4);
-    TIM4->ARR = 0xFFFF;
-    /* Rising edges, ignoring pulses shorter than 8 x 32 / 64 MHz = 4 us. */
-    TIM4->CCMR1 = TIM_CCMR1_CC1S_0 | TIM_CCMR1_IC1F | TIM_CCMR1_CC2S_0 | TIM_CCMR1_IC2F;
-    TIM4->CCMR2 = TIM_CCMR2_CC3S_0 | TIM_CCMR2_IC3F | TIM_CCMR2_CC4S_0 | TIM_CCMR2_IC4F;
-    TIM4->CCER = TIM_CCER_CC1E | TIM_CCER_CC2E | TIM_CCER_CC3E | TIM_CCER_CC4E;
-    TIM4->EGR = TIM_EGR_UG;
-    TIM4->SR = 0;
-    TIM4->DIER = TIM_DIER_UIE | TIM_DIER_CC1IE | TIM_DIER_CC2IE | TIM_DIER_CC3IE | TIM_DIER_CC4IE;
-    HAL_NVIC_SetPriority(TIM4_IRQn, 1, 0);
-    HAL_NVIC_EnableIRQ(TIM4_IRQn);
-    TIM4->CR1 = TIM_CR1_CEN;
-}
-
-void TIM4_IRQHandler(void)
-{
-    uint32_t sr = TIM4->SR;
-    TIM4->SR = ~(sr & (TIM_SR_UIF | TIM_SR_CC1OF | TIM_SR_CC2OF | TIM_SR_CC3OF | TIM_SR_CC4OF));
-    bool wrapped = sr & TIM_SR_UIF;
-    for (unsigned ch = 0; ch < 4; ch++) {
-        if (!(sr & (TIM_SR_CC1IF << ch)))
-            continue;
-        uint32_t t = (&TIM4->CCR1)[ch]; /* reading it clears the flag */
-        /* With a wrap pending, a small value was captured after the wrap. */
-        uint32_t high = tim4_high + (wrapped && t < 0x8000u ? 1u : 0u);
-        edge_seen(ch, high << 16 | t, sr & (TIM_SR_CC1OF << ch));
-    }
-    if (wrapped)
-        tim4_high++;
-}
-
-uint32_t bsp_freq_now(void)
-{
-    __disable_irq();
-    uint32_t t = TIM4->CNT;
-    uint32_t high = tim4_high;
-    if ((TIM4->SR & TIM_SR_UIF) && t < 0x8000u)
-        high++;
-    __enable_irq();
-    return high << 16 | t;
-}
 
 /* ---- CAN ---- */
 void bsp_can_restart(void)
@@ -335,7 +317,6 @@ void bsp_init(void)
     clock_init();
     bsp_can_init(app_config.bitrate, (uint16_t)(app_config.base_id + MSG_CMD));
     uart_init();
-    freq_init();
     watchdog_limit(100);
     adc_init();
 }

@@ -10,7 +10,7 @@ from serial.tools import list_ports
 
 from . import dbc, fit
 from .board import Board, BoardError, open_bus
-from .image import LINEAR, NONE, POINTS, TABLE, Channel, Image
+from .image import CHANNELS, LINEAR, NONE, POINTS, TABLE, Channel, Image
 
 CONNECTIONS = {
     "USB cable to the Nucleo (or J1 serial)": "nucleo",
@@ -40,7 +40,7 @@ class App:
         self.root = root
         self.board = None
         self.image = Image()
-        self.points = [[] for _ in range(8)]  # recorded (mV, true value), per channel
+        self.points = [[] for _ in range(CHANNELS)]  # recorded (mV, true value), per channel
         self.channel = 0
         self.busy = False
         self.unsent = False
@@ -88,20 +88,19 @@ class App:
         f.rowconfigure(0, weight=1)
         columns = {"n": ("", 25), "name": ("Name", 110), "mv": ("Input mV", 80),
                    "value": ("Value", 90), "unit": ("Unit", 60)}
-        self.tree = ttk.Treeview(f, columns=list(columns), show="headings", height=8,
+        self.tree = ttk.Treeview(f, columns=list(columns), show="headings", height=CHANNELS,
                                  selectmode="browse")
         for key, (title, width) in columns.items():
             self.tree.heading(key, text=title)
             self.tree.column(key, width=width, anchor="e" if key in ("mv", "value") else "w")
-        for i in range(8):
+        for i in range(CHANNELS):
             self.tree.insert("", "end", iid=str(i))
         self.tree.tag_configure("fault", foreground="#b00020")
         self.tree.grid(row=0, column=0, sticky="nsew")
         self.tree.bind("<<TreeviewSelect>>", self.on_select)
-        self.frequency_text, self.supply_text = tk.StringVar(), tk.StringVar()
-        self.fault_text, self.suspension_text = tk.StringVar(), tk.StringVar()
-        ttk.Label(f, textvariable=self.frequency_text).grid(row=1, column=0, sticky="w", pady=(8, 0))
-        ttk.Label(f, textvariable=self.supply_text).grid(row=2, column=0, sticky="w")
+        self.supply_text, self.fault_text = tk.StringVar(), tk.StringVar()
+        self.suspension_text = tk.StringVar()
+        ttk.Label(f, textvariable=self.supply_text).grid(row=2, column=0, sticky="w", pady=(8, 0))
         ttk.Label(f, textvariable=self.fault_text, foreground="#b00020", wraplength=360).grid(
             row=4, column=0, sticky="w")
         ttk.Label(f, textvariable=self.suspension_text).grid(row=3, column=0, sticky="w")
@@ -525,8 +524,9 @@ class App:
             image = Image.from_json(json.dumps(data))
             if points is not None:
                 points = [[(float(x), float(y)) for x, y in ch] for ch in points]
-                if len(points) != 8:
+                if len(points) > CHANNELS:
                     raise ValueError
+                points += [[] for _ in range(CHANNELS - len(points))]
         except (ValueError, TypeError, KeyError, AttributeError):
             raise ValueError("this is not a calibration file") from None
         if image.car and self.image.car and image.car != self.image.car and self.board:
@@ -575,7 +575,7 @@ class App:
             mv = b.raw_mv[i] if b else None
             value = ""
             if mv is not None:
-                k = b.supply_correction() if c.ratiometric else 1.0
+                k = b.supply_correction(i) if c.ratiometric else 1.0
                 bad = c.limits and not c.lo_mv <= mv <= c.hi_mv
                 value = "fault" if bad else f"{c.convert(mv * k):.5g}"
             self.tree.item(str(i), values=(
@@ -585,12 +585,9 @@ class App:
             f"{axle}: heave {show(heave, 2, 'mm')}   roll {show(roll, 3, 'deg')}"
             for axle, heave, roll in (("Front", *b.suspension[:2]), ("Rear", *b.suspension[2:]))))
         if not b or not b.status:
-            self.frequency_text.set("")
             self.supply_text.set("")
             self.fault_text.set("")
             return
-        self.frequency_text.set("Frequency 1 to 4:  " + "   ".join(
-            "?" if hz is None else f"{hz:.1f}" for hz in b.hz) + "  Hz")
         s = b.status
         self.supply_text.set(
             f"Battery {s.battery_v:.1f} V   Sensor 5 V: {s.sensor_a_v:.3f} V / {s.sensor_b_v:.3f} V"

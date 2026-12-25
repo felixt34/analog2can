@@ -26,7 +26,10 @@ void cal_defaults(cal_image_t *img, const char *car)
         cal_channel_t *c = &img->ch[i];
         c->count_size = 1.0f;
         memcpy(c->name, "Analog 1", 8);
-        c->name[7] = (char)('1' + i);
+        if (i >= 9)
+            c->name[8] = (char)('1' + i - 10);
+        else
+            c->name[7] = (char)('1' + i);
         memcpy(c->unit, "mV", 2);
     }
     cal_seal(img);

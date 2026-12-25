@@ -11,8 +11,8 @@
 uint16_t can_tx_id(tx_slot_t slot)
 {
     static const uint8_t offset[TX_SLOTS] = {
-        MSG_ANALOG_1_4, MSG_SUSPENSION, MSG_ANALOG_5_8, MSG_FREQ, MSG_STATUS,
-        MSG_RAW_1_4, MSG_RAW_5_8, MSG_REPLY,
+        MSG_ANALOG_1_4, MSG_SUSPENSION, MSG_ANALOG_5_8, MSG_ANALOG_9_12, MSG_ANALOG_13_16,
+        MSG_STATUS, MSG_RAW_1_4, MSG_RAW_5_8, MSG_RAW_9_12, MSG_RAW_13_16, MSG_REPLY,
     };
     return (uint16_t)(app_config.base_id + offset[slot]);
 }
@@ -82,12 +82,12 @@ void pack_i16x4(uint8_t out[8], const int16_t v[4])
 }
 
 void pack_status(uint8_t out[8], float battery_mv, float sensor_a_mv, float sensor_b_mv,
-                 uint16_t faults, uint8_t counter)
+                 uint32_t faults)
 {
     float battery = battery_mv / 100.0f; /* 0.1 V per count, up to 25.5 V */
     put_u16(&out[0], to_u16(sensor_a_mv));
     put_u16(&out[2], to_u16(sensor_b_mv));
-    put_u16(&out[4], faults);
-    out[6] = battery < 255.0f ? (uint8_t)(battery + 0.5f) : 255u;
-    out[7] = counter;
+    put_u16(&out[4], (uint16_t)faults);
+    out[6] = (uint8_t)(faults >> 16);
+    out[7] = battery < 255.0f ? (uint8_t)(battery + 0.5f) : 255u;
 }

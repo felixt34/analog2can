@@ -40,24 +40,23 @@ def test_message_rates(sim):
     sim.frames()
     sim.run(2)
     n = collections.Counter(i - 0x6A0 for _, i, _ in sim.frames())
-    assert n == {0: 1000, 1: 200, 2: 200, 3: 20, 4: 20, 5: 20, 6: 1000}
+    assert n == {0: 1000, 1: 200, 2: 200, 7: 200, 3: 20, 4: 20, 5: 20, 8: 20, 9: 20, 6: 1000}
 
 
 def test_uncalibrated_board_sends_millivolts(sim):
-    for ch, mv in enumerate((0, 500, 1000, 1490, 2480, 3300, 4500, 5000)):
+    inputs = [0, 500, 1000, 1490, 2480, 3300, 4500, 5000] + [300 * i for i in range(1, 9)]
+    for ch, mv in enumerate(inputs):
         sim.c.sim_set_mv(ch, mv)
     sim.run(0.5)
-    frames = sim.frames()
-    raw = struct.unpack("<8H", b"".join(
-        [f for f in frames if f[1] == 0x6A0 + o][-1][2] for o in (4, 5)))
-    counts = struct.unpack("<8h", b"".join(
-        [f for f in frames if f[1] == 0x6A0 + o][-1][2] for o in (0, 1)))
-    for ch, mv in enumerate((0, 500, 1000, 1490, 2480, 3300, 4500, 5000)):
+    last = {i - 0x6A0: d for _, i, d in sim.frames()}
+    raw = struct.unpack("<16H", b"".join(last[o] for o in (4, 5, 8, 9)))
+    counts = struct.unpack("<16h", b"".join(last[o] for o in (0, 1, 2, 7)))
+    for ch, mv in enumerate(inputs):
         assert raw[ch] * 0.1 == pytest.approx(mv, abs=0.4)
         assert counts[ch] == pytest.approx(mv, abs=1)
-    a, b, faults, battery = struct.unpack("<HHHB", [f for f in frames if f[1] == 0x6A3][-1][2][:7])
+    a, b, channel_faults, board_faults, battery = struct.unpack("<HHHBB", last[3])
     assert (a, b) == (pytest.approx(5000, abs=1), pytest.approx(5000, abs=1))
-    assert (faults, battery) == (0, 126)
+    assert (channel_faults, board_faults & 0x7F, battery) == (0, 0, 126)
 
 
 def test_no_garbage_in_the_first_messages(make_sim):
@@ -107,41 +106,22 @@ def test_table_limits_and_saturation(make_sim):
     assert sim.faults() == 1 << 5 | 1 << 6
 
 
-def test_supply_correction_and_supply_faults(make_sim):
+@pytest.mark.parametrize("ch, supply, fault", [(0, 17, 17), (7, 17, 17), (8, 18, 18), (15, 18, 18)])
+def test_supply_correction_and_supply_faults(make_sim, ch, supply, fault):
+    """Analog 1 to 8 follow the 5 V of plug A, 9 to 16 that of plug B."""
     img = Image()
-    img.channels[0].ratiometric = True
+    img.channels[ch].ratiometric = True
     sim = make_sim(flash_with(img))
-    sim.c.sim_set_mv(9, 4900)
-    sim.c.sim_set_mv(0, 2450)
+    sim.c.sim_set_mv(supply, 4900)
+    sim.c.sim_set_mv(ch, 2450)
     sim.run(0.5)
-    assert sim.analog()[0] == pytest.approx(2500, abs=1)
-    sim.c.sim_set_mv(9, 1000)   # shorted: no correction, flag set, still sending
-    sim.c.sim_set_mv(8, 11000)
+    assert sim.analog()[ch] == pytest.approx(2500, abs=1)
+    sim.c.sim_set_mv(supply, 1000)   # shorted: no correction, flag set, still sending
+    sim.c.sim_set_mv(16, 11000)
     sim.run(0.5)
-    assert sim.analog()[0] == pytest.approx(2450, abs=1)
+    assert sim.analog()[ch] == pytest.approx(2450, abs=1)
     sim.run(0.2)
-    assert sim.faults() == 1 << 8 | 1 << 9
-
-
-@pytest.mark.parametrize("hz", [2.5, 10, 694.4, 10000])
-def test_frequency(sim, hz):
-    sim.c.sim_set_hz(2, hz)
-    sim.run(3)
-    got = struct.unpack("<4H", sim.last(2))
-    assert got[2] * 0.2 == pytest.approx(hz, rel=0.001, abs=0.11)
-    assert got[0] == got[1] == got[3] == 0
-    sim.c.sim_set_hz(2, 0)
-    sim.run(0.6)
-    assert struct.unpack("<4H", sim.last(2))[2] == 0
-
-
-def test_frequency_survives_timer_wrap(sim):
-    sim.c.sim_set_hz(0, 100)
-    sim.run(52)
-    sim.frames()
-    sim.run(4)  # the 32-bit timer wraps at 53.7 s
-    values = {struct.unpack("<4H", d)[0] for _, i, d in sim.frames() if i == 0x6A2}
-    assert values == {500}
+    assert sim.faults() == 1 << 16 | 1 << fault
 
 
 def test_commands_need_unlock_and_good_data(sim):
@@ -180,7 +160,7 @@ def test_unusable_values_are_refused(sim, break_it):
 
 def test_low_battery_blocks_saving(sim):
     assert load(sim, Image()) == 0
-    sim.c.sim_set_mv(8, 8900)
+    sim.c.sim_set_mv(16, 8900)
     sim.run(0.1)
     assert command(sim, proto.SAVE)[2] == 5
     assert sim.flash() == [BLANK, BLANK]
@@ -221,7 +201,7 @@ def test_damaged_storage_is_flagged_and_raw_keeps_flowing(make_sim):
     last = {i - 0x6A0: d for _, i, d in frames}
     assert struct.unpack("<4h", last[0]) == (-32768,) * 4
     assert struct.unpack("<4H", last[4])[0] == pytest.approx(25000, abs=4)
-    assert struct.unpack("<H", last[3][4:6])[0] == 1 << 11
+    assert last[3][6] & 0x7F == 1 << 3
     assert load(sim, Image()) == 0   # the app can repair it
     sim.run(0.3)
     assert sim.faults() == 0
@@ -237,7 +217,7 @@ def test_bus_off_retries_and_no_stale_frames(sim):
     sim.run(0.02)
     assert min(ms for ms, _, _ in sim.frames()) >= 1100
     sim.run(0.2)
-    assert sim.faults() == 1 << 13
+    assert sim.faults() == 1 << 21
     feeds = sim.c.sim_feeds()
     sim.c.sim_set_disconnected(True)
     sim.run(1)

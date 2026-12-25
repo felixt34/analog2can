@@ -1,5 +1,5 @@
-/* Pieces that are the same on both MCUs: serial buffers, ADC block hand-over
- * and edge counting. Each bsp.c includes this file once. */
+/* Pieces that are the same on both MCUs: serial buffers and ADC block
+ * hand-over. Each bsp.c includes this file once. */
 #ifndef BSP_COMMON_H
 #define BSP_COMMON_H
 
@@ -48,25 +48,35 @@ static inline bool uart_next(uint8_t *byte)
     return true;
 }
 
-/* ---- ADC: DMA fills two blocks in turn ---- */
-static uint16_t adc_dma[2][ADC_BLOCK_SCANS * ADC_INPUTS];
-static const uint16_t *volatile adc_ready;
+/* ---- ADC: DMA fills two blocks in turn ----
+ * The target defines ADC_WIRED, the number of inputs its scan covers. */
+static uint16_t adc_dma[2][ADC_BLOCK_SCANS * ADC_WIRED];
+static adc_block_t adc_ready;
 static volatile bool adc_missed;
 
+static void monitor_select(unsigned monitor); /* set the multiplexer */
+static uint16_t monitor_read(const uint16_t *block);
+
+/* From the DMA interrupt, at the end of each block. */
 static inline void adc_block_done(unsigned half)
 {
-    if (adc_ready)
+    static uint8_t selected;
+    if (adc_ready.scans)
         adc_missed = true;
-    adc_ready = adc_dma[half];
+    adc_ready.scans = adc_dma[half];
+    adc_ready.monitor = selected;
+    adc_ready.monitor_value = monitor_read(adc_dma[half]);
+    selected = (uint8_t)((selected + 1u) % MONITORS);
+    monitor_select(selected);
 }
 
-const uint16_t *bsp_adc_take_block(void)
+static bool adc_take(adc_block_t *block)
 {
     __disable_irq();
-    const uint16_t *block = adc_ready;
-    adc_ready = NULL;
+    *block = adc_ready;
+    adc_ready.scans = NULL;
     __enable_irq();
-    return block;
+    return block->scans != NULL;
 }
 
 bool bsp_adc_overrun(void)
@@ -76,25 +86,6 @@ bool bsp_adc_overrun(void)
     adc_missed = false;
     __enable_irq();
     return missed;
-}
-
-/* ---- Frequency ---- */
-static volatile uint32_t edge_count[4], edge_time[4];
-
-static inline void edge_seen(unsigned ch, uint32_t time, bool one_lost)
-{
-    edge_count[ch] += one_lost ? 2u : 1u;
-    edge_time[ch] = time;
-}
-
-uint32_t bsp_freq_take(unsigned ch, uint32_t *last)
-{
-    __disable_irq();
-    uint32_t n = edge_count[ch];
-    edge_count[ch] = 0;
-    *last = edge_time[ch];
-    __enable_irq();
-    return n;
 }
 
 #endif

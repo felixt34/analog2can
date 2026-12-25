@@ -7,26 +7,24 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/* ---- ADC: 11 inputs scanned at 4 kHz, delivered in blocks of 8 scans ---- */
+/* ---- ADC: 16 inputs scanned at 4 kHz, delivered in blocks of 8 scans ----
+ * The three supply monitors share one pin through a multiplexer, which moves on
+ * after every block, so each monitor is read once in 3 blocks. */
 #define ADC_SCAN_HZ      4000u
 #define ADC_BLOCK_SCANS  8u     /* 2 ms */
-#define ADC_INPUTS       11u    /* analog 1-8, battery, sensor 5 V A, sensor 5 V B */
-#define ADC_IN_BATTERY   8u
-#define ADC_IN_5V_A      9u
-#define ADC_IN_5V_B      10u
+#define ADC_INPUTS       16u    /* analog 1 to 16 */
+enum { MONITOR_BATTERY, MONITOR_5V_A, MONITOR_5V_B, MONITORS };
+
+typedef struct {
+    const uint16_t *scans;      /* ADC_BLOCK_SCANS x ADC_INPUTS, valid for 2 ms */
+    uint8_t  monitor;           /* which one was selected during this block */
+    uint16_t monitor_value;
+} adc_block_t;
 
 extern const uint32_t bsp_adc_full_scale; /* 4096 or 16384 */
 extern const bool bsp_has_monitors;       /* battery and 5 V monitors are wired */
-
-/* Next finished block (ADC_BLOCK_SCANS x ADC_INPUTS), or NULL. Valid for 2 ms. */
-const uint16_t *bsp_adc_take_block(void);
+bool bsp_adc_take_block(adc_block_t *block); /* false = no new block yet */
 bool bsp_adc_overrun(void);               /* a block was missed since the last call */
-
-/* ---- Frequency inputs: free-running 32-bit timer ---- */
-extern const uint32_t bsp_freq_timer_hz;
-uint32_t bsp_freq_now(void);
-/* Edges seen since the last call; *last is the time of the newest one. */
-uint32_t bsp_freq_take(unsigned ch, uint32_t *last);
 
 /* ---- CAN ---- */
 bool bsp_can_init(uint32_t bitrate, uint16_t rx_id);

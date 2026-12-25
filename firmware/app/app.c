@@ -10,12 +10,11 @@
 #include "cal_proto.h"
 #include "cal_store.h"
 #include "can_tx.h"
-#include "freq.h"
 #include "messages.h"
 #include "slcan.h"
 #include "suspension.h"
 
-#define BLOCKS_10MS   5u  /* analog 5-8 and frequency: 100 Hz */
+#define BLOCKS_10MS   5u  /* analog 5-16: 100 Hz */
 #define BLOCKS_100MS  50u /* status and raw millivolts: 10 Hz */
 #define SERIAL_DIVIDER 10u /* analog 1-4 over the serial port: 50 Hz at most */
 
@@ -30,23 +29,21 @@ static bool        calibrated;
 static cal_proto_t proto;
 static can_tx_t    tx;
 static slcan_t     serial;
-static freq_t      freq[4];
 
 static uint32_t sum_10ms[ADC_INPUTS];
 static uint32_t sum_100ms[ADC_INPUTS];
 static uint32_t block_count;
-static float    monitor_mv[3];   /* battery, sensor 5 V A, sensor 5 V B */
-static uint16_t sticky_faults;   /* since power-up */
+static float    monitor_mv[MONITORS];
+static uint32_t sticky_faults;   /* since power-up */
 /* Bad until first measured, so no correction uses a supply reading of 0. */
-static uint16_t supply_faults = FAULT_SENSOR_5V_A | FAULT_SENSOR_5V_B;
-static uint16_t channel_faults;
+static uint32_t supply_faults = FAULT_SENSOR_5V_A | FAULT_SENSOR_5V_B;
+static uint32_t channel_faults;
 static uint8_t  status_counter;
 static uint8_t  serial_skip[TX_SLOTS];
 
-static float to_mv(uint32_t sum, uint32_t scans, unsigned input)
+static float to_mv(uint32_t sum, uint32_t samples, float divider)
 {
-    float pin_mv = (float)sum / (float)scans * VREF_MV / (float)bsp_adc_full_scale;
-    return pin_mv * (input == ADC_IN_BATTERY ? BATTERY_DIVIDER : SENSOR_DIVIDER);
+    return (float)sum / (float)samples * VREF_MV / (float)bsp_adc_full_scale * divider;
 }
 
 static void send(tx_slot_t slot, const uint8_t data[8])
@@ -55,7 +52,7 @@ static void send(tx_slot_t slot, const uint8_t data[8])
 
     if (!serial.open)
         return;
-    if (slot <= TX_FREQ) { /* thin out: 115200 baud is slower than the CAN bus */
+    if (slot <= TX_ANALOG_13_16) { /* thin out: 115200 baud is slower than the CAN bus */
         unsigned divider = slot <= TX_SUSPENSION ? SERIAL_DIVIDER / app_config.fast_divider : 2u;
         if (++serial_skip[slot] < divider)
             return;
@@ -79,18 +76,18 @@ static int16_t measure(unsigned ch, float mv, float *value, bool *usable)
 
     if (c->flags & CAL_FLAG_LIMITS)
         good = mv >= c->lo_mv && mv <= c->hi_mv;
-    /* All analog inputs are on plug A. */
+    /* Analog 1 to 8 are on plug A, 9 to 16 on plug B. */
     if ((c->flags & CAL_FLAG_RATIOMETRIC) && bsp_has_monitors &&
-        !(supply_faults & FAULT_SENSOR_5V_A))
-        mv *= 5000.0f / monitor_mv[1];
+        !(supply_faults & (ch < 8 ? FAULT_SENSOR_5V_A : FAULT_SENSOR_5V_B)))
+        mv *= 5000.0f / monitor_mv[ch < 8 ? MONITOR_5V_A : MONITOR_5V_B];
     good &= cal_apply(c, mv, value);
     *usable = good && c->type != CAL_NONE;
     good &= cal_to_counts(c, *value, &counts);
 
     if (good)
-        channel_faults &= (uint16_t)~FAULT_CHANNEL(ch);
+        channel_faults &= ~FAULT_CHANNEL(ch);
     else
-        channel_faults |= (uint16_t)FAULT_CHANNEL(ch);
+        channel_faults |= FAULT_CHANNEL(ch);
     return counts;
 }
 
@@ -101,7 +98,7 @@ static void send_analog(tx_slot_t slot, unsigned first, const uint32_t *sums, ui
     bool usable[4];
     uint8_t data[8];
     for (unsigned i = 0; i < 4; i++)
-        v[i] = measure(first + i, to_mv(sums[first + i], scans, first + i), &value[i], &usable[i]);
+        v[i] = measure(first + i, to_mv(sums[first + i], scans, SENSOR_DIVIDER), &value[i], &usable[i]);
     pack_i16x4(data, v);
     send(slot, data);
 
@@ -118,7 +115,7 @@ static void send_raw(tx_slot_t slot, unsigned first, uint32_t scans)
     uint16_t v[4];
     uint8_t data[8];
     for (unsigned i = 0; i < 4; i++)
-        v[i] = to_u16(10.0f * to_mv(sum_100ms[first + i], scans, first + i));
+        v[i] = to_u16(10.0f * to_mv(sum_100ms[first + i], scans, SENSOR_DIVIDER));
     pack_u16x4(data, v);
     send(slot, data);
 }
@@ -126,46 +123,50 @@ static void send_raw(tx_slot_t slot, unsigned first, uint32_t scans)
 static void check_supplies(void)
 {
     supply_faults = 0;
-    if (!bsp_has_monitors)
-        return;
-    if (monitor_mv[0] < app_config.low_battery_mv)
+    if (monitor_mv[MONITOR_BATTERY] < app_config.low_battery_mv)
         supply_faults |= FAULT_LOW_BATTERY;
-    for (unsigned i = 1; i < 3; i++)
+    for (unsigned i = MONITOR_5V_A; i <= MONITOR_5V_B; i++)
         if (monitor_mv[i] < app_config.sensor_5v_min_mv ||
             monitor_mv[i] > app_config.sensor_5v_max_mv)
-            supply_faults |= i == 1 ? FAULT_SENSOR_5V_A : FAULT_SENSOR_5V_B;
+            supply_faults |= i == MONITOR_5V_A ? FAULT_SENSOR_5V_A : FAULT_SENSOR_5V_B;
 }
 
-static uint16_t faults(void)
+static uint32_t faults(void)
 {
-    uint16_t f = (uint16_t)(sticky_faults | supply_faults);
+    uint32_t f = sticky_faults | supply_faults;
     f |= calibrated ? channel_faults : FAULT_CAL_INVALID;
     if (tx.bus_off_seen)
         f |= FAULT_CAN_BUS_OFF;
     return f;
 }
 
+/* Each monitor is averaged over 8 readings, 48 ms. */
+static void on_monitor(unsigned which, uint16_t value)
+{
+    static uint32_t sum[MONITORS];
+    static uint8_t  count[MONITORS];
+
+    if (!bsp_has_monitors) {
+        supply_faults = 0;
+        return;
+    }
+    sum[which] += value;
+    if (++count[which] < 8)
+        return;
+    monitor_mv[which] = to_mv(sum[which], 8, which == MONITOR_BATTERY ? BATTERY_DIVIDER
+                                                                     : SENSOR_DIVIDER);
+    sum[which] = 0;
+    count[which] = 0;
+    if (which == MONITORS - 1u) /* all three are fresh */
+        check_supplies();
+}
+
 static void every_10ms(void)
 {
     const uint32_t scans = BLOCKS_10MS * ADC_BLOCK_SCANS;
-    uint16_t hz[4];
-    uint8_t data[8];
-
-    for (unsigned i = 0; i < 3; i++)
-        monitor_mv[i] = bsp_has_monitors
-            ? to_mv(sum_10ms[ADC_IN_BATTERY + i], scans, ADC_IN_BATTERY + i) : 0.0f;
-    check_supplies();
-
     send_analog(TX_ANALOG_5_8, 4, sum_10ms, scans);
-
-    for (unsigned i = 0; i < 4; i++) {
-        uint32_t last = 0;
-        uint32_t edges = bsp_freq_take(i, &last);
-        hz[i] = to_u16(5.0f * freq_update(&freq[i], bsp_freq_timer_hz, edges, last,
-                                          bsp_freq_now()));
-    }
-    pack_u16x4(data, hz);
-    send(TX_FREQ, data);
+    send_analog(TX_ANALOG_9_12, 8, sum_10ms, scans);
+    send_analog(TX_ANALOG_13_16, 12, sum_10ms, scans);
 }
 
 static void every_100ms(void)
@@ -175,24 +176,30 @@ static void every_100ms(void)
 
     if (bsp_adc_overrun())
         sticky_faults |= FAULT_ADC_OVERRUN;
-    pack_status(data, monitor_mv[0], monitor_mv[1], monitor_mv[2], faults(), status_counter++);
+    pack_status(data, monitor_mv[0], monitor_mv[1], monitor_mv[2], 
+                faults() | (++status_counter % 2u ? STATUS_ALIVE : 0u));
     send(TX_STATUS, data);
     send_raw(TX_RAW_1_4, 0, scans);
     send_raw(TX_RAW_5_8, 4, scans);
+    send_raw(TX_RAW_9_12, 8, scans);
+    send_raw(TX_RAW_13_16, 12, scans);
 
     bsp_led(0, status_counter % 10u < 5u);
     bsp_led(1, faults() != 0);
 }
 
-static void on_block(const uint16_t *block)
+static void on_block(const adc_block_t *block)
 {
     static uint32_t fast_sum[4];
     static uint32_t fast_blocks;
+    const uint16_t *scan = block->scans;
     uint32_t sum[ADC_INPUTS] = {0};
+
+    on_monitor(block->monitor, block->monitor_value);
 
     for (unsigned s = 0; s < ADC_BLOCK_SCANS; s++)
         for (unsigned i = 0; i < ADC_INPUTS; i++)
-            sum[i] += *block++;
+            sum[i] += *scan++;
     for (unsigned i = 0; i < ADC_INPUTS; i++) {
         sum_10ms[i] += sum[i];
         sum_100ms[i] += sum[i];
@@ -256,9 +263,9 @@ void app_init(void)
 void app_poll(void)
 {
     uint8_t data[8];
-    const uint16_t *block = bsp_adc_take_block();
-    if (block) {
-        on_block(block);
+    adc_block_t block;
+    if (bsp_adc_take_block(&block)) {
+        on_block(&block);
         bsp_watchdog_feed();
     }
     while (bsp_can_receive(data))
