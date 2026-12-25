@@ -17,7 +17,7 @@ def library(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("rush")
     text = (FIRMWARE / "config" / "config_rush.c").read_text()
     for track in (FRONT, REAR):
-        text = text.replace("track_mm = 0", f"track_mm = {track}", 1)
+        text = text.replace("track_mm = 1900", f"track_mm = {track}", 1)
     config = tmp / "config.c"
     config.write_text(text.replace(".right = 4, .track_mm = 1300, .mm_per_unit = 1",
                                    ".right = 4, .track_mm = 1300, .mm_per_unit = 0.5"))
@@ -68,10 +68,23 @@ def test_a_bad_pot_invalidates_only_its_axle(library, tmp_path):
     assert read(sim) == (-32768, -32768, pytest.approx(500, abs=4), pytest.approx(0, abs=6))
 
 
-def test_nothing_is_made_up_without_calibration_or_track(sim, make_sim):
+def test_nothing_is_made_up_without_calibration_or_track(sim, make_sim, tmp_path):
     put(sim, 0, 0, 0, 0)
     assert read(sim) == (-32768,) * 4
-    known = make_sim(flash_with(image()))  # config as shipped: no track yet
+    text = (FIRMWARE / "config" / "config_rush.c").read_text()
+    config = tmp_path / "no_track.c"
+    config.write_text(text.replace("track_mm = 1900", "track_mm = 0"))
+    known = Sim(build(tmp_path, config=config), tmp_path, flash_with(image()))
     put(known, 10, 0, 0, 0)
     heave, roll, _, _ = read(known)
     assert heave == pytest.approx(1000, abs=4) and roll == -32768
+
+
+def test_rush_as_shipped(make_sim):
+    sim = make_sim(flash_with(image()))
+    put(sim, -10, 10, 10, -10)
+    heave, front, _, rear = read(sim)
+    assert heave == pytest.approx(0, abs=4)
+    # atan(20 / 1900) = 0.6031 deg
+    assert front * 0.0005 == pytest.approx(0.6031, abs=0.003)
+    assert rear * 0.0005 == pytest.approx(-0.6031, abs=0.003)

@@ -14,8 +14,8 @@ const app_config_t app_config = {
     .sensor_5v_min_mv = 4750,
     .sensor_5v_max_mv = 5250,
 
-    /* Rotary pots on the rockers. TO SET: the pot order and both track widths. */
+    /* Rotary pots on the rockers. TO CONFIRM: the pot order. */
     .send_suspension = true,
-    .front = { .left = 1, .right = 2, .track_mm = 0, .mm_per_unit = 1 },
-    .rear  = { .left = 3, .right = 4, .track_mm = 0, .mm_per_unit = 1 },
+    .front = { .left = 1, .right = 2, .track_mm = 1900, .mm_per_unit = 1 },
+    .rear  = { .left = 3, .right = 4, .track_mm = 1900, .mm_per_unit = 1 },
 };

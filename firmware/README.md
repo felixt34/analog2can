@@ -101,7 +101,8 @@ with `fast_divider = 2`, which is a lot next to an ECU.
 ## Heave and roll on RUSH
 
 One rotary pot per rocker, on analog 1 to 4. In `config/config_rush.c`, set which input is
-left and right on each axle and **both track widths** (roll is sent as -32768 until then).
+left and right on each axle, and the track widths (1900 mm front and rear; with 0, roll is
+sent as -32768).
 
 Calibrate each pot directly in millimetres of wheel travel, positive in bump: move the wheel to
 known heights, record up to 16 points and choose Table. The table then contains the rocker
@@ -116,8 +117,8 @@ Back to the wheels in the AiM, with roll in degrees (T = track in mm):
     zL = heave - T / 2 x tan(roll)     or, for small angles,  heave - roll x T x 0.0087266
     zR = heave + T / 2 x tan(roll)                            heave + roll x T x 0.0087266
 
-At a 1400 mm track, the small-angle form is 0.03 mm off at 3° and one roll count is 0.006 mm at
-the wheel. All of this is the chassis relative to the wheels: tyre deflection is not included.
+At the 1900 mm track, the small-angle form is 0.05 mm off at 3° and one roll count is 0.008 mm
+at the wheel. All of this is the chassis relative to the wheels: tyre deflection is not included.
 
 ## Changing things
 
