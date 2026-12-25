@@ -35,12 +35,49 @@ def load(sim, img):
     return command(sim, proto.APPLY)[2]
 
 
-def test_message_rates(sim):
+@pytest.fixture(scope="module")
+def fsae(tmp_path_factory):
+    return build(tmp_path_factory.mktemp("fsae"), config="config_fsae.c")
+
+
+def rates(sim):
     sim.run(1)
     sim.frames()
     sim.run(2)
     n = collections.Counter(i - 0x6A0 for _, i, _ in sim.frames())
-    assert n == {0: 1000, 1: 200, 2: 200, 7: 200, 3: 20, 4: 20, 5: 20, 8: 20, 9: 20, 6: 1000}
+    return {offset: count / 2 for offset, count in sorted(n.items())}
+
+
+def test_message_rates_rush(sim):
+    """Analog 1 to 12 and the suspension are fast."""
+    assert rates(sim) == {0: 500, 1: 500, 2: 500, 3: 10, 4: 10, 5: 10, 6: 500, 7: 100, 8: 10, 9: 10}
+
+
+def test_message_rates_fsae(fsae, tmp_path):
+    """Only analog 1 to 4 are fast."""
+    assert rates(Sim(fsae, tmp_path)) == {
+        0: 500, 1: 100, 2: 100, 3: 10, 4: 10, 5: 10, 7: 100, 8: 10, 9: 10}
+
+
+@pytest.mark.parametrize("ch", [4, 11])
+def test_slow_inputs_with_a_fast_filter_do_not_alias(fsae, tmp_path, ch):
+    """90 Hz sampled at 100 Hz looks like 10 Hz, so it has to be weakened first."""
+    offset = {4: 1, 11: 2}[ch]
+
+    def amplitude(hz):
+        sim = Sim(fsae, tmp_path)
+        sim.c.sim_set_mv(ch, 2500)
+        sim.c.sim_set_wave(ch, 1000, hz)
+        sim.run(0.2)
+        sim.frames()
+        sim.run(1)
+        v = [struct.unpack("<4h", d)[ch % 4] for _, i, d in sim.frames() if i == 0x6A0 + offset]
+        assert sum(v) / len(v) == pytest.approx(2500, abs=3)
+        return (max(v) - min(v)) / 2000
+
+    # 10 ms average: sin(0.9 pi) / (0.9 pi) = 0.109. 53 Hz low-pass at 90 Hz: 0.535.
+    assert amplitude(90) == pytest.approx(0.109 * 0.535, abs=0.005)
+    assert amplitude(5) > 0.97
 
 
 def test_uncalibrated_board_sends_millivolts(sim):

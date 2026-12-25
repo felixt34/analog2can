@@ -1,5 +1,6 @@
 /* A pretend board: implements bsp.h on a PC so that the PC app's tests can talk
  * to the real firmware code. Built as a shared library by pc_app/tests. */
+#include <math.h>
 #include <string.h>
 
 #include "app.h"
@@ -10,7 +11,8 @@ const uint32_t bsp_adc_full_scale = 16384;
 const bool bsp_has_monitors = true;
 
 static double   input_mv[ADC_INPUTS + MONITORS]; /* the monitors come last */
-static uint32_t now_ms;
+static double   wave_mv[ADC_INPUTS + MONITORS], wave_hz[ADC_INPUTS + MONITORS];
+static uint32_t now_ms, scans;
 static uint8_t  monitor;
 static uint16_t block[ADC_BLOCK_SCANS * ADC_INPUTS];
 static bool     block_ready, overrun, bus_off, disconnected;
@@ -38,6 +40,11 @@ void sim_flash_blank(void) { memset(flash, 0xFF, sizeof flash); }
 uint8_t *sim_flash(unsigned area) { return flash[area]; }
 void sim_cut_power_after(long bytes) { flash_budget = bytes; }
 void sim_set_mv(unsigned input, double mv) { input_mv[input] = mv; }
+void sim_set_wave(unsigned input, double mv, double hz)
+{
+    wave_mv[input] = mv;
+    wave_hz[input] = hz;
+}
 void sim_set_bus_off(bool on) { bus_off = on; }
 void sim_set_disconnected(bool on) { disconnected = on; }
 unsigned sim_restarts(void) { return restarts; }
@@ -61,10 +68,12 @@ unsigned sim_uart_take(uint8_t *out)
     return n;
 }
 
-static double adc_counts(unsigned input)
+static double adc_counts(unsigned input, unsigned scan)
 {
+    double t = (double)(scans + scan) / ADC_SCAN_HZ;
+    double mv = input_mv[input] + wave_mv[input] * sin(6.283185307 * wave_hz[input] * t);
     double k = input == ADC_INPUTS + MONITOR_BATTERY ? 111.0 / 11.0 : 82.9 / 49.9;
-    double n = input_mv[input] / k / 3300.0 * 16384.0;
+    double n = mv / k / 3300.0 * 16384.0;
     return n > 16383 ? 16383 : n < 0 ? 0 : n;
 }
 
@@ -74,8 +83,9 @@ void sim_run(unsigned blocks)
         for (unsigned i = 0; i < ADC_INPUTS; i++)
             for (unsigned s = 0; s < ADC_BLOCK_SCANS; s++) /* spread the rounding */
                 block[s * ADC_INPUTS + i] =
-                    (uint16_t)(adc_counts(i) + (s + 0.5) / ADC_BLOCK_SCANS);
+                    (uint16_t)(adc_counts(i, s) + (s + 0.5) / ADC_BLOCK_SCANS);
         monitor = (uint8_t)((monitor + 1) % MONITORS);
+        scans += ADC_BLOCK_SCANS;
         now_ms += 2;
         block_ready = true;
         for (unsigned i = 0; i < 6; i++) {
@@ -91,7 +101,7 @@ bool bsp_adc_take_block(adc_block_t *out)
 {
     if (!block_ready) return false;
     block_ready = false;
-    *out = (adc_block_t){ block, monitor, (uint16_t)(adc_counts(ADC_INPUTS + monitor) + 0.5) };
+    *out = (adc_block_t){ block, monitor, (uint16_t)(adc_counts(ADC_INPUTS + monitor, 0) + 0.5) };
     return true;
 }
 bool bsp_adc_overrun(void) { bool o = overrun; overrun = false; return o; }

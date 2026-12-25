@@ -8,6 +8,7 @@ const app_config_t app_config = {
     .car = "FSAE",
     .bitrate = 1000000,
     .base_id = 0x6A0,
+    .fast_inputs = 4,
     .fast_divider = 1,
     .low_battery_mv = 11500,
     .save_battery_mv = 9000,

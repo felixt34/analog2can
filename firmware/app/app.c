@@ -14,9 +14,9 @@
 #include "slcan.h"
 #include "suspension.h"
 
-#define BLOCKS_10MS   5u  /* analog 5-16: 100 Hz */
+#define BLOCKS_10MS   5u  /* slow analog inputs: 100 Hz */
 #define BLOCKS_100MS  50u /* status and raw millivolts: 10 Hz */
-#define SERIAL_DIVIDER 10u /* analog 1-4 over the serial port: 50 Hz at most */
+#define SERIAL_DIVIDER 10u /* fast inputs over the serial port: 50 Hz at most */
 
 /* ADC pin volts to connector millivolts, from the schematic's dividers. The
  * ADC reference is the 3.3 V supply. */
@@ -46,6 +46,18 @@ static float to_mv(uint32_t sum, uint32_t samples, float divider)
     return (float)sum / (float)samples * VREF_MV / (float)bsp_adc_full_scale * divider;
 }
 
+/* The four inputs of each analog message share one rate. */
+static const tx_slot_t analog_slot[ADC_INPUTS / 4] = {
+    TX_ANALOG_1_4, TX_ANALOG_5_8, TX_ANALOG_9_12, TX_ANALOG_13_16 };
+
+static bool is_fast(tx_slot_t slot)
+{
+    for (unsigned g = 0; g < app_config.fast_inputs / 4u; g++)
+        if (slot == analog_slot[g])
+            return true;
+    return slot == TX_SUSPENSION;
+}
+
 static void send(tx_slot_t slot, const uint8_t data[8])
 {
     can_tx_put(&tx, slot, data);
@@ -53,7 +65,7 @@ static void send(tx_slot_t slot, const uint8_t data[8])
     if (!serial.open)
         return;
     if (slot <= TX_ANALOG_13_16) { /* thin out: 115200 baud is slower than the CAN bus */
-        unsigned divider = slot <= TX_SUSPENSION ? SERIAL_DIVIDER / app_config.fast_divider : 2u;
+        unsigned divider = is_fast(slot) ? SERIAL_DIVIDER / app_config.fast_divider : 2u;
         if (++serial_skip[slot] < divider)
             return;
         serial_skip[slot] = 0;
@@ -91,18 +103,20 @@ static int16_t measure(unsigned ch, float mv, float *value, bool *usable)
     return counts;
 }
 
-static void send_analog(tx_slot_t slot, unsigned first, const uint32_t *sums, uint32_t scans)
+static void send_analog(unsigned group, const uint32_t *sums, uint32_t scans)
 {
     int16_t v[4];
     float value[4] = {0};
     bool usable[4];
     uint8_t data[8];
-    for (unsigned i = 0; i < 4; i++)
-        v[i] = measure(first + i, to_mv(sums[first + i], scans, SENSOR_DIVIDER), &value[i], &usable[i]);
+    for (unsigned i = 0; i < 4; i++) {
+        unsigned ch = 4u * group + i;
+        v[i] = measure(ch, to_mv(sums[ch], scans, SENSOR_DIVIDER), &value[i], &usable[i]);
+    }
     pack_i16x4(data, v);
-    send(slot, data);
+    send(analog_slot[group], data);
 
-    if (slot == TX_ANALOG_1_4 && app_config.send_suspension) {
+    if (group == 0 && app_config.send_suspension) {
         suspension_axle(&app_config.front, value, usable, &v[0]);
         suspension_axle(&app_config.rear, value, usable, &v[2]);
         pack_i16x4(data, v);
@@ -163,10 +177,24 @@ static void on_monitor(unsigned which, uint16_t value)
 
 static void every_10ms(void)
 {
-    const uint32_t scans = BLOCKS_10MS * ADC_BLOCK_SCANS;
-    send_analog(TX_ANALOG_5_8, 4, sum_10ms, scans);
-    send_analog(TX_ANALOG_9_12, 8, sum_10ms, scans);
-    send_analog(TX_ANALOG_13_16, 12, sum_10ms, scans);
+    for (unsigned g = app_config.fast_inputs / 4u; g < ADC_INPUTS / 4u; g++)
+        send_analog(g, sum_10ms, BLOCKS_10MS * ADC_BLOCK_SCANS);
+}
+
+/* Analog 5 to 12 have the 243 Hz input filter of a fast input. When they are sent at
+ * 100 Hz instead, this does the job of the 53 Hz filter that a slow input has:
+ * without it, vibration just under 100 Hz would show up as a slow movement. */
+static uint32_t smooth(unsigned ch, uint32_t sum)
+{
+    static float state[ADC_INPUTS];
+    static bool  started[ADC_INPUTS];
+    const float  k = 0.486f; /* 1 - exp(-2 pi x 53 Hz x 2 ms) */
+
+    if (ch < app_config.fast_inputs || ch >= 12u)
+        return sum;
+    state[ch] = started[ch] ? state[ch] + k * ((float)sum - state[ch]) : (float)sum;
+    started[ch] = true;
+    return (uint32_t)(state[ch] + 0.5f);
 }
 
 static void every_100ms(void)
@@ -190,7 +218,7 @@ static void every_100ms(void)
 
 static void on_block(const adc_block_t *block)
 {
-    static uint32_t fast_sum[4];
+    static uint32_t fast_sum[ADC_INPUTS];
     static uint32_t fast_blocks;
     const uint16_t *scan = block->scans;
     uint32_t sum[ADC_INPUTS] = {0};
@@ -201,11 +229,10 @@ static void on_block(const adc_block_t *block)
         for (unsigned i = 0; i < ADC_INPUTS; i++)
             sum[i] += *scan++;
     for (unsigned i = 0; i < ADC_INPUTS; i++) {
-        sum_10ms[i] += sum[i];
+        sum_10ms[i] += smooth(i, sum[i]);
         sum_100ms[i] += sum[i];
-    }
-    for (unsigned i = 0; i < 4; i++)
         fast_sum[i] += sum[i];
+    }
     block_count++;
 
     if (block_count % BLOCKS_10MS == 0) {
@@ -213,7 +240,8 @@ static void on_block(const adc_block_t *block)
         memset(sum_10ms, 0, sizeof sum_10ms);
     }
     if (++fast_blocks >= app_config.fast_divider) {
-        send_analog(TX_ANALOG_1_4, 0, fast_sum, fast_blocks * ADC_BLOCK_SCANS);
+        for (unsigned g = 0; g < app_config.fast_inputs / 4u; g++)
+            send_analog(g, fast_sum, fast_blocks * ADC_BLOCK_SCANS);
         memset(fast_sum, 0, sizeof fast_sum);
         fast_blocks = 0;
     }

@@ -86,8 +86,9 @@ calibration.
 | ID | Rate | Content |
 |---|---|---|
 | base + 0 | 500 Hz | Analog 1 to 4, calibrated, int16 |
-| base + 1 | 100 Hz | Analog 5 to 8, calibrated, int16 |
-| base + 2, + 7 | 100 Hz | Analog 9 to 12, analog 13 to 16, calibrated, int16 |
+| base + 1 | 100 Hz, RUSH 500 Hz | Analog 5 to 8, calibrated, int16 |
+| base + 2 | 100 Hz, RUSH 500 Hz | Analog 9 to 12, calibrated, int16 |
+| base + 7 | 100 Hz | Analog 13 to 16, calibrated, int16 |
 | base + 3 | 10 Hz | Sensor 5 V A and B (uint16, mV), faults (24 bits, see `app/messages.h`), battery (0.1 V) |
 | base + 4, + 5, + 8, + 9 | 10 Hz | Analog 1 to 16 before calibration, uint16, 0.1 mV per count |
 | base + 6 (RUSH only) | 500 Hz | Front heave, front roll, rear heave, rear roll, int16, 0.005 mm and 0.0005° per count |
@@ -96,14 +97,18 @@ calibration.
 An analog value of -32768 means that no valid calibration exists. Heave and roll of an
 axle are -32768 when one of its pots is faulty or not calibrated.
 
-A frame is at most 135 bits. The board sends 500 + 3 x 100 + 5 x 10 = 850 frames/s, and RUSH
-500 more for heave and roll:
+`fast_inputs` in `config/` sets how many inputs are fast: 12 on RUSH, 4 on FSAE. Analog 5 to 12
+have the 243 Hz filter on the board in both cars. Where they are sent at 100 Hz, the firmware
+adds a 53 Hz low-pass and a 10 ms average, so that vibration does not show up as slow movement.
 
-| Bus | FSAE (850 frames/s, 114.8 kbit/s) | RUSH (1350 frames/s, 182.3 kbit/s) |
+A frame is at most 135 bits. FSAE sends 500 + 3 x 100 + 5 x 10 = 850 frames/s. RUSH sends
+3 x 500 + 500 (heave and roll) + 100 + 5 x 10 = 2150 frames/s:
+
+| Bus | FSAE (114.8 kbit/s) | RUSH (290.3 kbit/s) |
 |---|---|---|
-| 1 Mbit/s | 11.5 % | 18.2 % |
-| 500 kbit/s | 23.0 % | 36.5 % |
-| 250 kbit/s, `fast_divider = 2` (fast messages at 250 Hz) | 32.4 % | 45.9 %, too much next to an ECU |
+| 1 Mbit/s | 11.5 % | 29.0 % |
+| 500 kbit/s | 23.0 % | 58.1 %, or 31.1 % with `fast_divider = 2` (fast messages at 250 Hz) |
+| 250 kbit/s, `fast_divider = 2` | 32.4 % | 62.1 %: do not use |
 
 A calibration saved by firmware version 1 (8 inputs) is not read by version 2: the board
 reports "No valid calibration". Open the car's file in the app and save it to the board again.

@@ -47,6 +47,7 @@ class Sim:
         shutil.copy(library, path)
         self.c = ctypes.CDLL(str(path))
         self.c.sim_set_mv.argtypes = [ctypes.c_uint, ctypes.c_double]
+        self.c.sim_set_wave.argtypes = [ctypes.c_uint, ctypes.c_double, ctypes.c_double]
         self.c.sim_cut_power_after.argtypes = [ctypes.c_long]
         self.c.sim_flash.restype = ctypes.POINTER(ctypes.c_uint8)
         self.c.sim_flash_blank()
