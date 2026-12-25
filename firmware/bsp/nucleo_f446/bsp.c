@@ -3,7 +3,7 @@
  * Analog 1-8    PA0 PA1 PC0 PC1 PC2 PC3 PA6 PA7   (through 33k / 49.9k dividers!)
  * Analog 9-13   PC4 PC5 PB0 PB1 PA4
  * Analog 14-16  no pin left: always 0. (PA2 and PA3 are the serial port, PA5 the LED.)
- * Monitors      PA4 instead of analog 13, from a 74HC4051 with S0 = PB12 and
+ * Monitors      PA4 instead of analog 13, from a TMUX1308 or 74HC4051 with S0 = PB12 and
  *               S1 = PB13 as on the real board     (build with NUCLEO_MONITORS=ON)
  * CAN RX, TX    PA11 PA12                          (add a 3.3 V transceiver)
  * Serial        PA2 PA3, through the USB cable

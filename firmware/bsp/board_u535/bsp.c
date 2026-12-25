@@ -2,7 +2,7 @@
  *
  * Analog 1-8     PA0 to PA7                 ADC1 channels 5 to 12
  * Analog 9-16    PC0 to PC5, PB0, PB1       ADC1 channels 1 to 4, 13 to 16
- * Monitors       PB2, ADC1 channel 17, from a 74HC4051: S0 = PB12, S1 = PB13
+ * Monitors       PB2, ADC1 channel 17, from a TMUX1308: S0 = PB12, S1 = PB13
  *                (0 battery, 1 sensor 5 V A, 2 sensor 5 V B)
  * CAN RX, TX     PA11 PA12                  FDCAN1, classic frames only
  * Serial (J1)    PA9 PA10                   USART1
