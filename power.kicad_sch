@@ -2750,7 +2750,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "analog2can:TPS7B4253DDA"
+		(symbol "analog2can:TLE4253GS"
 			(pin_names
 				(offset 1.016)
 			)
@@ -2769,7 +2769,7 @@
 					)
 				)
 			)
-			(property "Value" "TPS7B4253DDA"
+			(property "Value" "TLE4253GS"
 				(at 0 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2779,7 +2779,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"
+			(property "Footprint" "analog2can:SOIC-8_HandSolder"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2790,7 +2790,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/gpn/tps7b4253-q1"
+			(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/10/49/infineon-tle4253-datasheet-en.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2801,7 +2801,7 @@
 					)
 				)
 			)
-			(property "Description" "300 mA tracking LDO, output survives short to battery, ground and reverse polarity, HSOP-8"
+			(property "Description" "250 mA tracking LDO, output survives short to battery, ground and reverse polarity, SO-8"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2812,7 +2812,7 @@
 					)
 				)
 			)
-			(symbol "TPS7B4253DDA_0_1"
+			(symbol "TLE4253GS_0_1"
 				(rectangle
 					(start -7.62 7.62)
 					(end 7.62 -7.62)
@@ -2825,7 +2825,7 @@
 					)
 				)
 			)
-			(symbol "TPS7B4253DDA_1_1"
+			(symbol "TLE4253GS_1_1"
 				(pin power_out line
 					(at 10.16 5.08 180)
 					(length 2.54)
@@ -2844,10 +2844,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -10.16 -2.54 0)
+				(pin power_in line
+					(at -5.08 -10.16 90)
 					(length 2.54)
-					(name "NC"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2934,10 +2934,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -10.16 -5.08 0)
+				(pin power_in line
+					(at 2.54 -10.16 90)
 					(length 2.54)
-					(name "NC"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2963,24 +2963,6 @@
 						)
 					)
 					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 2.54 -10.16 90)
-					(length 2.54)
-					(name "EP"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4397,22 +4379,6 @@
 		(color 0 0 0 0)
 		(uuid "f46c2df2-5422-42e7-964d-4b0e0fac94a5")
 	)
-	(no_connect
-		(at 246.38 38.1)
-		(uuid "61079499-d91a-4ed6-b76d-77f983db9e43")
-	)
-	(no_connect
-		(at 246.38 35.56)
-		(uuid "6c1f5317-c5c1-4fec-a335-63d2504291c0")
-	)
-	(no_connect
-		(at 246.38 83.82)
-		(uuid "9d976c0d-903d-4f59-88ca-e5c004628324")
-	)
-	(no_connect
-		(at 246.38 86.36)
-		(uuid "eabbc717-140d-4182-ad13-07d15046e649")
-	)
 	(wire
 		(pts
 			(xy 276.86 198.12) (xy 276.86 200.66)
@@ -4632,6 +4598,22 @@
 			(type default)
 		)
 		(uuid "22f3ef78-11a9-4eca-90b5-a5989e6e69fd")
+	)
+	(wire
+		(pts
+			(xy 254 43.18) (xy 251.46 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26924a1a-012a-4b59-b77a-014241236e26")
+	)
+	(junction
+		(at 254 43.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3a28127f-ecc4-4719-899f-aa076fb58ee3")
 	)
 	(wire
 		(pts
@@ -5162,6 +5144,22 @@
 			(type default)
 		)
 		(uuid "7864700d-a77b-4939-80ed-41d06045f4ba")
+	)
+	(wire
+		(pts
+			(xy 254 91.44) (xy 251.46 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d74cd35-a41a-4111-bd9e-c6c44c4b8aa7")
+	)
+	(junction
+		(at 254 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5660960d-b630-4217-8df5-ef73dff05f31")
 	)
 	(wire
 		(pts
@@ -6658,7 +6656,7 @@
 		)
 	)
 	(symbol
-		(lib_id "analog2can:TPS7B4253DDA")
+		(lib_id "analog2can:TLE4253GS")
 		(at 256.54 81.28 0)
 		(unit 1)
 		(body_style 1)
@@ -6678,7 +6676,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7B4253QDDARQ1"
+		(property "Value" "TLE4253GSXUMA4"
 			(at 256.54 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6688,7 +6686,7 @@
 				)
 			)
 		)
-		(property "Footprint" "analog2can:HSOP-8-1EP_HandSolder"
+		(property "Footprint" "analog2can:SOIC-8_HandSolder"
 			(at 256.54 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6699,7 +6697,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7b4253-q1"
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/10/49/infineon-tle4253-datasheet-en.pdf"
 			(at 256.54 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6710,7 +6708,40 @@
 				)
 			)
 		)
-		(property "Description" "300 mA tracking LDO, output survives short to battery, ground and reverse polarity, HSOP-8"
+		(property "Description" "250 mA tracking LDO, output survives short to battery, ground and reverse polarity, SO-8"
+			(at 256.54 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Infineon"
+			(at 256.54 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLE4253GSXUMA4"
+			(at 256.54 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "448-TLE4253GSXUMA4CT-ND"
 			(at 256.54 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6738,9 +6769,6 @@
 		)
 		(pin "6"
 			(uuid "5320c1f2-055d-4823-a9be-ca1cb06497a2")
-		)
-		(pin "9"
-			(uuid "456599fb-02c8-405b-9da8-ff885c21cb84")
 		)
 		(pin "2"
 			(uuid "f6d85a31-32a1-4f63-a4f3-7d073bb3b6bd")
@@ -6815,6 +6843,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 86.36 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 86.36 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 86.36 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
 			(at 86.36 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -6910,6 +6974,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 271.78 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "C0805C473K5RACTU"
+			(at 271.78 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "399-C0805C473K5RACTUCT-ND"
+			(at 271.78 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "04d1c6b0-4eb7-4d9a-a70a-ba5285d0ef73")
 		)
@@ -6983,6 +7083,42 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 304.8 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 304.8 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "RC0805FR-0733KL"
+			(at 304.8 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "311-33.0KCRCT-ND"
 			(at 304.8 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -7078,6 +7214,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung"
+			(at 96.52 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 96.52 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
+			(at 96.52 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "2165d7e0-507d-4edd-bc64-4b444b18169a")
 		)
@@ -7147,6 +7319,39 @@
 			)
 		)
 		(property "Description" "Resettable fuse, 0.5 A hold, 30 V, 100 A"
+			(at 327.66 76.2 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 327.66 76.2 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1812L050/30PR"
+			(at 327.66 76.2 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "F4159CT-ND"
 			(at 327.66 76.2 90)
 			(hide yes)
 			(show_name no)
@@ -7230,6 +7435,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 271.78 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 271.78 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "C0805C473K5RACTU"
+			(at 271.78 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "399-C0805C473K5RACTUCT-ND"
 			(at 271.78 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -7479,6 +7720,42 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "Lite-On"
+			(at 184.15 82.55 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "LTST-C171GKT"
+			(at 184.15 82.55 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "160-1423-1-ND"
+			(at 184.15 82.55 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "1"
 			(uuid "ccb6a858-1dac-4c73-86da-1523f7f07750")
 		)
@@ -7552,6 +7829,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 22.86 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 22.86 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GRM219R71E105KA88D"
+			(at 22.86 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "490-5899-1-ND"
 			(at 22.86 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -7709,6 +8022,39 @@
 			)
 		)
 		(property "Description" "Resettable fuse, 0.5 A hold, 30 V, 100 A"
+			(at 295.91 101.6 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 295.91 101.6 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1812L050/30PR"
+			(at 295.91 101.6 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "F4159CT-ND"
 			(at 295.91 101.6 90)
 			(hide yes)
 			(show_name no)
@@ -7957,6 +8303,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung"
+			(at 231.14 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 231.14 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
+			(at 231.14 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "2a26a81b-f6b5-403a-8a64-73bfc6757e4e")
 		)
@@ -8030,6 +8412,42 @@
 			)
 		)
 		(property "Description" "Dual series low-leakage diode, SOT-23. 1 = anode, 2 = cathode, 3 = midpoint"
+			(at 284.48 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Nexperia"
+			(at 284.48 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "BAV199,215"
+			(at 284.48 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1727-2909-1-ND"
 			(at 284.48 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -8205,6 +8623,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Diodes Inc"
+			(at 111.76 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "B560C"
+			(at 111.76 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "31-B560CCT-ND"
+			(at 111.76 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "25644856-1a7d-4320-ac13-dec2c9ae4e1d")
 		)
@@ -8278,6 +8732,42 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 81.28 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 81.28 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
+			(at 81.28 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "311-1.00KCRCT-ND"
 			(at 81.28 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -8445,6 +8935,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 146.05 96.52 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0715KL"
+			(at 146.05 96.52 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-15.0KCRCT-ND"
+			(at 146.05 96.52 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "76a0677c-6edd-4a7f-adc8-cf1b7c453bf1")
 		)
@@ -8518,6 +9041,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 312.42 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 312.42 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 312.42 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
 			(at 312.42 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -8613,6 +9172,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Nichicon"
+			(at 137.16 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "UCL1V471MNL1GS"
+			(at 137.16 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "493-3961-1-ND"
+			(at 137.16 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "01b1f301-26ca-4829-bbff-7dcff9c5041d")
 		)
@@ -8686,6 +9281,42 @@
 			)
 		)
 		(property "Description" "1 W pulse-rated thick film, limits hold-up capacitor inrush"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Vishay Dale"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CRCW251222R0FKEGHP"
+			(at 101.6 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "541-CRCW251222R0FKEGHPCT-ND"
 			(at 101.6 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -8935,6 +9566,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Nichicon"
+			(at 120.65 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "UCL1V471MNL1GS"
+			(at 120.65 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "493-3961-1-ND"
+			(at 120.65 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "4e0af4db-585a-4a05-a15b-801962873a18")
 		)
@@ -9091,6 +9758,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Littelfuse"
+			(at 27.94 30.48 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0451003.MRL"
+			(at 27.94 30.48 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "F2583CT-ND"
+			(at 27.94 30.48 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "331cb22b-8ac8-47dd-a864-08f07c888e1b")
 		)
@@ -9164,6 +9864,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 231.14 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 231.14 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 231.14 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
 			(at 231.14 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -9644,6 +10380,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung"
+			(at 241.3 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 241.3 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
+			(at 241.3 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "f99c7055-e2fb-42d4-b663-c2368e30eb31")
 		)
@@ -9717,6 +10489,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 102.87 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 102.87 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 102.87 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
 			(at 102.87 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -10120,6 +10928,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Diodes Inc"
+			(at 318.77 80.01 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "B560C"
+			(at 318.77 80.01 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "31-B560CCT-ND"
+			(at 318.77 80.01 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "3d952932-b48f-47f8-b8ac-b7be6f1a7a80")
 		)
@@ -10193,6 +11037,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 60.96 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Cal-Chip Electronics"
+			(at 60.96 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GMC32X7R106K50NT"
+			(at 60.96 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "4713-GMC32X7R106K50NTCT-ND"
 			(at 60.96 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -10354,6 +11234,42 @@
 			)
 		)
 		(property "Description" "Dual series low-leakage diode, SOT-23. 1 = anode, 2 = cathode, 3 = midpoint"
+			(at 243.84 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Nexperia"
+			(at 243.84 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "BAV199,215"
+			(at 243.84 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1727-2909-1-ND"
 			(at 243.84 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -10683,6 +11599,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Cal-Chip Electronics"
+			(at 295.91 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GMC32X7R106K50NT"
+			(at 295.91 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "4713-GMC32X7R106K50NTCT-ND"
+			(at 295.91 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "835f70bd-2f3b-43b3-bb15-c99144c53ba3")
 		)
@@ -10844,6 +11796,42 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 264.16 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "RC0805FR-0749K9L"
+			(at 264.16 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "311-49.9KCRCT-ND"
+			(at 264.16 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "1"
 			(uuid "7dd14e24-89ac-4a5e-ac6a-afc103ff154e")
 		)
@@ -10990,6 +11978,39 @@
 			)
 		)
 		(property "Description" "Schottky 60 V 5 A, SMC"
+			(at 50.8 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Diodes Inc"
+			(at 50.8 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B560C"
+			(at 50.8 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "31-B560CCT-ND"
 			(at 50.8 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -11161,6 +12182,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 134.62 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "RC0805FR-0760K4L"
+			(at 134.62 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "311-60.4KCRCT-ND"
+			(at 134.62 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "7c4a0a88-5afe-409c-a4e9-5d668acee150")
 		)
@@ -11254,7 +12311,7 @@
 		)
 	)
 	(symbol
-		(lib_id "analog2can:TPS7B4253DDA")
+		(lib_id "analog2can:TLE4253GS")
 		(at 256.54 33.02 0)
 		(unit 1)
 		(body_style 1)
@@ -11274,7 +12331,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7B4253QDDARQ1"
+		(property "Value" "TLE4253GSXUMA4"
 			(at 256.54 24.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11284,7 +12341,7 @@
 				)
 			)
 		)
-		(property "Footprint" "analog2can:HSOP-8-1EP_HandSolder"
+		(property "Footprint" "analog2can:SOIC-8_HandSolder"
 			(at 256.54 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -11295,7 +12352,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7b4253-q1"
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/10/49/infineon-tle4253-datasheet-en.pdf"
 			(at 256.54 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -11306,7 +12363,40 @@
 				)
 			)
 		)
-		(property "Description" "300 mA tracking LDO, output survives short to battery, ground and reverse polarity, HSOP-8"
+		(property "Description" "250 mA tracking LDO, output survives short to battery, ground and reverse polarity, SO-8"
+			(at 256.54 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Infineon"
+			(at 256.54 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLE4253GSXUMA4"
+			(at 256.54 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "448-TLE4253GSXUMA4CT-ND"
 			(at 256.54 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -11334,9 +12424,6 @@
 		)
 		(pin "6"
 			(uuid "c19419b9-67b1-454c-867e-cb95b62b1b35")
-		)
-		(pin "9"
-			(uuid "52afd740-4ae6-49db-98fe-112f201fac8d")
 		)
 		(pin "2"
 			(uuid "b7a189b8-c383-40bc-8c2e-7dc46b7c83a2")
@@ -11411,6 +12498,42 @@
 			)
 		)
 		(property "Description" "8:1 analog multiplexer with injection current control, 1.62 V to 5.5 V, TSSOP-16, 74HC4051 pinout. Pin 7 is not connected inside the part"
+			(at 264.16 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 264.16 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "TMUX1308QPWRQ1"
+			(at 264.16 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "296-TMUX1308QPWRQ1CT-ND"
 			(at 264.16 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -11548,6 +12671,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "KEMET"
+			(at 142.24 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "C0805C330J5GACTU"
+			(at 142.24 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "399-C0805C330J5GACTUCT-ND"
+			(at 142.24 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "42c7b175-38ee-48dd-927a-8c7a211d1237")
 		)
@@ -11621,6 +12780,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 124.46 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 124.46 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "C0805C100J5GACTU"
+			(at 124.46 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "399-C0805C100J5GAC7800CT-ND"
 			(at 124.46 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -11778,6 +12973,39 @@
 			)
 		)
 		(property "Description" "Resettable fuse, 0.5 A hold, 30 V, 100 A"
+			(at 327.66 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 327.66 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1812L050/30PR"
+			(at 327.66 27.94 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "F4159CT-ND"
 			(at 327.66 27.94 90)
 			(hide yes)
 			(show_name no)
@@ -11949,6 +13177,42 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 53.34 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "RC0805FR-0747K5L"
+			(at 53.34 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "311-47.5KCRCT-ND"
+			(at 53.34 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "1"
 			(uuid "f1b7c5ed-c6bc-476b-90c6-c1f40e9bac08")
 		)
@@ -12018,6 +13282,39 @@
 			)
 		)
 		(property "Description" "Resettable fuse, 0.5 A hold, 30 V, 100 A"
+			(at 295.91 53.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 295.91 53.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1812L050/30PR"
+			(at 295.91 53.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "F4159CT-ND"
 			(at 295.91 53.34 90)
 			(hide yes)
 			(show_name no)
@@ -12101,6 +13398,42 @@
 			)
 		)
 		(property "Description" "Bourns SRR1260-100M, 5.5 A, 20 mOhm, shielded, terminals reachable with an iron"
+			(at 114.3 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Bourns"
+			(at 114.3 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "SRR1260-100M"
+			(at 114.3 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "SRR1260-100MCT-ND"
 			(at 114.3 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -12196,6 +13529,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Cal-Chip Electronics"
+			(at 73.66 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GMC32X7R106K50NT"
+			(at 73.66 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "4713-GMC32X7R106K50NTCT-ND"
+			(at 73.66 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "9c09e569-7b20-4a6d-b53d-ea2cd153c2a2")
 		)
@@ -12280,6 +13649,42 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "Panasonic"
+			(at 223.52 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "ERJ-6ENF1003V"
+			(at 223.52 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "P100KCCT-ND"
+			(at 223.52 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "1"
 			(uuid "176ab7fe-bcfc-40f9-aedf-45fcecb65ee6")
 		)
@@ -12353,6 +13758,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 271.78 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 271.78 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 271.78 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
 			(at 271.78 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -12679,6 +14120,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Cal-Chip Electronics"
+			(at 127 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GMC32X5R476M16NT"
+			(at 127 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "4713-GMC32X5R476M16NTCT-ND"
+			(at 127 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "e1fdc927-80d6-4f16-9d00-6436f887bce2")
 		)
@@ -12829,6 +14306,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 68.58 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 68.58 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CC0805KRX5R7BB106"
+			(at 68.58 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "311-3502-1-ND"
 			(at 68.58 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -13001,6 +14514,42 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 304.8 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "RC0805FR-0749K9L"
+			(at 304.8 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "311-49.9KCRCT-ND"
+			(at 304.8 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "1"
 			(uuid "a13ac5f1-39bc-43b8-9f15-b1bcefc5e725")
 		)
@@ -13162,6 +14711,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 167.64 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "RC0805FR-07200KL"
+			(at 167.64 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "311-200KCRCT-ND"
+			(at 167.64 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "c618aed4-2f6e-4e5c-b7cf-f4ffda08f462")
 		)
@@ -13235,6 +14820,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 38.1 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "TDK"
+			(at 38.1 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "C2012X5R1E475K125AB"
+			(at 38.1 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "445-4116-1-ND"
 			(at 38.1 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -13710,6 +15331,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Analog Devices"
+			(at 71.12 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LTC3115EFE-1#PBF"
+			(at 71.12 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "505-LTC3115EFE-1#PBF-ND"
+			(at 71.12 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "17"
 			(uuid "47abe05f-7cc2-46df-b867-24fb38c7e105")
 		)
@@ -13928,6 +15582,42 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 264.16 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "RC0805FR-0733KL"
+			(at 264.16 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "311-33.0KCRCT-ND"
+			(at 264.16 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "1"
 			(uuid "d658a9ea-da7c-404a-b41b-d76fb6ca74b4")
 		)
@@ -14001,6 +15691,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 142.24 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Cal-Chip Electronics"
+			(at 142.24 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GMC32X5R476M16NT"
+			(at 142.24 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "4713-GMC32X5R476M16NTCT-ND"
 			(at 142.24 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -14173,6 +15899,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 281.94 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "RT0805BRD075K11L"
+			(at 281.94 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "YAG4922CT-ND"
+			(at 281.94 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "75746d6d-10ab-4667-9409-3c1a3d414b49")
 		)
@@ -14329,6 +16091,39 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 43.18 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV76133DCYR"
+			(at 43.18 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "296-TLV76133DCYRCT-ND"
+			(at 43.18 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4a0e526e-74ea-4d5e-b11f-312f5265ea26")
 		)
@@ -14416,6 +16211,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Cal-Chip Electronics"
+			(at 295.91 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GMC32X7R106K50NT"
+			(at 295.91 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "4713-GMC32X7R106K50NTCT-ND"
+			(at 295.91 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "0f3be78d-cc0c-4d7c-829a-0c9fdb818ba9")
 		)
@@ -14489,6 +16320,42 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 281.94 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 281.94 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "RT0805BRD0710KL"
+			(at 281.94 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "YAG1763CT-ND"
 			(at 281.94 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -14815,6 +16682,42 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "Lite-On"
+			(at 81.28 161.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "LTST-C171GKT"
+			(at 81.28 161.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "160-1423-1-ND"
+			(at 81.28 161.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "1"
 			(uuid "22c2beba-0b3f-43b2-884d-53929e50fa3b")
 		)
@@ -15053,6 +16956,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 281.94 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "RT0805BRD0710KL"
+			(at 281.94 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "YAG1763CT-ND"
+			(at 281.94 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "240f8a24-65e7-4c9f-ba33-2f351580b7c3")
 		)
@@ -15137,6 +17076,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung"
+			(at 241.3 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 241.3 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
+			(at 241.3 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "177087d6-3027-41f9-af08-b60d191ec935")
 		)
@@ -15210,6 +17185,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 55.88 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 55.88 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CC0805KRX5R7BB106"
+			(at 55.88 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "311-3502-1-ND"
 			(at 55.88 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -15382,6 +17393,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 281.94 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "RT0805BRD075K11L"
+			(at 281.94 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "YAG4922CT-ND"
+			(at 281.94 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "2fda5268-0ea0-4085-9573-5eb214cb4463")
 		)
@@ -15532,6 +17579,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 215.9 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 215.9 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GRM219R71E105KA88D"
+			(at 215.9 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "490-5899-1-ND"
 			(at 215.9 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -15770,6 +17853,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 308.61 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Cal-Chip Electronics"
+			(at 308.61 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GMC32X7R106K50NT"
+			(at 308.61 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "4713-GMC32X7R106K50NTCT-ND"
 			(at 308.61 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -16327,6 +18446,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Samsung"
+			(at 154.94 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 154.94 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1276-1003-1-ND"
+			(at 154.94 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "e8d5ae9b-e191-4e6f-9ae1-ddd78cd2b560")
 		)
@@ -16400,6 +18555,42 @@
 			)
 		)
 		(property "Description" "Bidirectional TVS, 26 V standoff, 42.1 V clamp"
+			(at 36.83 34.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Manufacturer" "Bourns"
+			(at 36.83 34.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "SMBJ26CA"
+			(at 36.83 34.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "SMBJ26CABCT-ND"
 			(at 36.83 34.29 90)
 			(hide yes)
 			(show_name no)
@@ -16495,6 +18686,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 167.64 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "RC0805FR-071ML"
+			(at 167.64 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "311-1.00MCRCT-ND"
+			(at 167.64 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "a8eacee4-d315-4b82-be72-4d7701627849")
 		)
@@ -16579,6 +18806,42 @@
 				(justify right)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 223.52 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "MPN" "RC0805FR-0711KL"
+			(at 223.52 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey" "311-11.0KCRCT-ND"
+			(at 223.52 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(pin "1"
 			(uuid "495d5cf4-4c04-4baa-8182-8da75d95dc9c")
 		)
@@ -16652,6 +18915,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 308.61 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Cal-Chip Electronics"
+			(at 308.61 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GMC32X7R106K50NT"
+			(at 308.61 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "4713-GMC32X7R106K50NTCT-ND"
 			(at 308.61 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -16901,6 +19200,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "YAGEO"
+			(at 184.15 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "RC0805FR-072K2L"
+			(at 184.15 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "311-2.20KCRCT-ND"
+			(at 184.15 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "15583e86-36c1-43f9-8bf7-b19bb44abf75")
 		)
@@ -17062,6 +19397,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Diodes Inc"
+			(at 318.77 31.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "B560C"
+			(at 318.77 31.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "31-B560CCT-ND"
+			(at 318.77 31.75 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "8a5bf7e4-bf59-463b-8160-f90e5b98a3eb")
 		)
@@ -17135,6 +19506,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 215.9 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 215.9 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "GRM219R71E105KA88D"
+			(at 215.9 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "490-5899-1-ND"
 			(at 215.9 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -17307,6 +19714,42 @@
 				(justify left)
 			)
 		)
+		(property "Manufacturer" "Nexperia"
+			(at 325.12 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "BAV199,215"
+			(at 325.12 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "1727-2909-1-ND"
+			(at 325.12 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "98cf7295-873a-4c59-81f2-4177f605186c")
 		)
@@ -17460,6 +19903,42 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 134.62 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 134.62 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "C0805C332K5RACTU"
+			(at 134.62 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey" "399-C0805C332K5RACTUCT-ND"
 			(at 134.62 120.65 0)
 			(hide yes)
 			(show_name no)

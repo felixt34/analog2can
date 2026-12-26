@@ -1447,7 +1447,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "TPS7B4253DDA"
+	(symbol "TLE4253GS"
 		(pin_names
 			(offset 1.016)
 		)
@@ -1466,7 +1466,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7B4253DDA"
+		(property "Value" "TLE4253GS"
 			(at 0 -8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1476,7 +1476,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"
+		(property "Footprint" "analog2can:SOIC-8_HandSolder"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1487,7 +1487,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/tps7b4253-q1"
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/10/49/infineon-tle4253-datasheet-en.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1498,7 +1498,7 @@
 				)
 			)
 		)
-		(property "Description" "300 mA tracking LDO, output survives short to battery, ground and reverse polarity, HSOP-8"
+		(property "Description" "250 mA tracking LDO, output survives short to battery, ground and reverse polarity, SO-8"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1509,7 +1509,7 @@
 				)
 			)
 		)
-		(symbol "TPS7B4253DDA_0_1"
+		(symbol "TLE4253GS_0_1"
 			(rectangle
 				(start -7.62 7.62)
 				(end 7.62 -7.62)
@@ -1522,7 +1522,7 @@
 				)
 			)
 		)
-		(symbol "TPS7B4253DDA_1_1"
+		(symbol "TLE4253GS_1_1"
 			(pin power_out line
 				(at 10.16 5.08 180)
 				(length 2.54)
@@ -1541,10 +1541,10 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at -10.16 -2.54 0)
+			(pin power_in line
+				(at -5.08 -10.16 90)
 				(length 2.54)
-				(name "NC"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1631,10 +1631,10 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at -10.16 -5.08 0)
+			(pin power_in line
+				(at 2.54 -10.16 90)
 				(length 2.54)
-				(name "NC"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1660,24 +1660,6 @@
 					)
 				)
 				(number "8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 2.54 -10.16 90)
-				(length 2.54)
-				(name "EP"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "9"
 					(effects
 						(font
 							(size 1.27 1.27)
