@@ -1,0 +1,240 @@
+(footprint "SOIC-8_HandSolder"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SOIC-8 with pads 0.5 mm longer for hand soldering")
+	(tags "SOIC SO")
+	(property "Reference" "REF**"
+		(at 0 -3.4 0)
+		(layer "F.SilkS")
+		(uuid "7c2c2fce-7f2a-491c-b790-5c4373084a3a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SOIC-8_HandSolder"
+		(at 0 3.4 0)
+		(layer "F.Fab")
+		(uuid "e09dd499-4d17-4d1e-80ae-68d623cd54c9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7838144b-f121-47e7-aca0-0b023ae2e5a7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d0387dd6-0ead-40c6-bf8f-6f3449326348")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "package/gullwing"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "9e3d8dc5-ad30-4122-b35d-fd4f554dcc29")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.06 -2.56)
+		(end 2.06 -2.56)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0c436e51-6df8-4f83-9512-cb2a6b4a5ad1")
+	)
+	(fp_line
+		(start -2.06 -2.465)
+		(end -2.06 -2.56)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e135f314-1535-429b-928d-e443abd6f669")
+	)
+	(fp_line
+		(start -2.06 2.56)
+		(end -2.06 2.465)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ea3095fa-aaf3-4ba2-b182-5a3bdf3fdeb5")
+	)
+	(fp_line
+		(start 2.06 -2.56)
+		(end 2.06 -2.465)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0a22d149-ff8a-445d-9054-75f5f6785a84")
+	)
+	(fp_line
+		(start 2.06 2.465)
+		(end 2.06 2.56)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d8a80a33-35ed-44a2-8568-382fca723862")
+	)
+	(fp_line
+		(start 2.06 2.56)
+		(end -2.06 2.56)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9e9a81dd-02c1-4047-b061-b6a931d9d2f8")
+	)
+	(fp_poly
+		(pts
+			(xy -2.6 -2.47) (xy -2.84 -2.8) (xy -2.36 -2.8)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "275b7141-02c1-4821-bd74-87ddde4a0777")
+	)
+	(fp_rect
+		(start -4.2 -2.7)
+		(end 4.2 2.7)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "5ec5ee58-6926-4eb5-b917-05958ab7c6a5")
+	)
+	(fp_poly
+		(pts
+			(xy -0.975 -2.45) (xy 1.95 -2.45) (xy 1.95 2.45) (xy -1.95 2.45) (xy -1.95 -1.475)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ca550cf7-448a-4fb6-9f05-e8ece42da345")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "b284e387-61da-4927-bd0d-8d726c518db1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -2.725 -1.905)
+		(size 2.45 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "c208230c-aef2-4889-93c0-db9c4e20a7ff")
+	)
+	(pad "2" smd roundrect
+		(at -2.725 -0.635)
+		(size 2.45 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "eea4545e-ca19-4cf0-96ef-062f9a147452")
+	)
+	(pad "3" smd roundrect
+		(at -2.725 0.635)
+		(size 2.45 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "606fddf9-e580-403b-ae36-5f295bcff8ea")
+	)
+	(pad "4" smd roundrect
+		(at -2.725 1.905)
+		(size 2.45 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "4209d624-8ddc-4664-84d8-27870dfa1664")
+	)
+	(pad "5" smd roundrect
+		(at 2.725 1.905)
+		(size 2.45 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "855d89bd-b6d5-40c0-b002-24a1670316cb")
+	)
+	(pad "6" smd roundrect
+		(at 2.725 0.635)
+		(size 2.45 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "fc86452d-5705-479e-808e-a563e473f24b")
+	)
+	(pad "7" smd roundrect
+		(at 2.725 -0.635)
+		(size 2.45 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "3d9d8055-74e7-4874-a815-6bae03701ef4")
+	)
+	(pad "8" smd roundrect
+		(at 2.725 -1.905)
+		(size 2.45 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "2cdbbff6-8329-44aa-9c0c-69ddf7e11395")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
